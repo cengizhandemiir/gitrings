@@ -1,0 +1,36 @@
+[project]
+name = "gitrings"
+version = "0.0.1"
+description = "Your GitHub years as tree rings: counted honestly, private work included, nothing leaked."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Cengizhan Demir" }]
+dependencies = []
+
+[project.scripts]
+gitrings = "gitrings.cli:main"
+
+[dependency-groups]
+dev = ["ruff", "mypy", "pytest", "import-linter"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+
+[tool.importlinter]
+root_package = "gitrings"
+
+[[tool.importlinter.contracts]]
+name = "Renderer and GitHub client never import each other"
+type = "layers"
+layers = ["gitrings.cli", "gitrings.svg | gitrings.github", "gitrings.rings"]
