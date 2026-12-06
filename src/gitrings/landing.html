@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070A08">
+<meta name="description" content="Type a GitHub login and see every year since the account opened as tree rings, with this year's story in slides you can share.">
+<title>gitrings · your GitHub years as tree rings</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1410'/%3E%3Cg fill='none' stroke='%23E8ECE1' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Ccircle cx='16' cy='16' r='6.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23FFB23E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=jetbrains-mono:400,500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  --night: #0C1410;
+  --moss: #1D4A34;
+  --resin: #FFB23E;
+  --ember: #F2552C;
+  --bone: #E8ECE1;
+  --display: "Clash Display", "Satoshi", system-ui, sans-serif;
+  --body: "Satoshi", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.6%, 1);
+  --hair: rgb(232 236 225 / 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #070A08; color: var(--bone); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 78% 30%, color-mix(in oklab, var(--moss) 60%, transparent), transparent 70%),
+    radial-gradient(30% 34% at 12% 88%, color-mix(in oklab, var(--resin) 10%, transparent), transparent 70%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+nav {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  background: rgb(12 20 16 / 0.62);
+  box-shadow: inset 0 0 0 1px var(--hair), 0 20px 50px -24px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  white-space: nowrap;
+}
+nav a { padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; transition: background 0.5s var(--glide); }
+nav a:hover { background: rgb(232 236 225 / 0.07); }
+.mark { display: inline-flex; align-items: center; gap: 0.55rem; font: 600 1.05rem var(--display); letter-spacing: -0.02em; }
+.mark svg { width: 1.3rem; height: 1.3rem; }
+
+main { width: min(1240px, 100% - 3rem); margin-inline: auto; position: relative; z-index: 1; }
+.hero { min-height: 100dvh; display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-block: 8.5rem 5rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; background: rgb(232 236 225 / 0.05); box-shadow: inset 0 0 0 1px var(--hair); font: 500 0.68rem var(--body); text-transform: uppercase; letter-spacing: 0.2em; color: rgb(232 236 225 / 0.72); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--resin); box-shadow: 0 0 12px var(--resin); }
+h1 { margin-top: 1.6rem; font: 600 clamp(3.1rem, 6.6vw, 6.6rem)/0.93 var(--display); letter-spacing: -0.035em; }
+h1 em { font-style: normal; color: var(--resin); }
+.lede { margin-top: 1.6rem; max-width: 44ch; font-size: 1.15rem; color: rgb(232 236 225 / 0.7); }
+
+form { margin-top: 2.4rem; max-width: 34rem; }
+.field { padding: 6px; border-radius: 999px; background: rgb(232 236 225 / 0.05); box-shadow: inset 0 0 0 1px var(--hair); transition: box-shadow 0.6s var(--glide); }
+.field:focus-within { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--resin) 55%, transparent), 0 0 0 6px color-mix(in oklab, var(--resin) 9%, transparent); }
+.core { display: flex; align-items: center; border-radius: 999px; background: var(--night); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); padding-left: 1.3rem; }
+.host { font: 400 0.95rem var(--mono); color: rgb(232 236 225 / 0.42); }
+input { flex: 1; min-width: 0; padding: 1rem 0.2rem; border: 0; background: none; color: var(--bone); font: 500 1rem var(--mono); outline: none; }
+input::placeholder { color: rgb(232 236 225 / 0.3); }
+button { display: inline-flex; align-items: center; gap: 0.75rem; margin: 5px; padding: 0.4rem 0.4rem 0.4rem 1.35rem; border: 0; border-radius: 999px; background: var(--bone); color: var(--night); font: 700 0.98rem var(--body); cursor: pointer; transition: transform 0.5s var(--spring); }
+.knob { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: rgb(12 20 16 / 0.1); transition: transform 0.6s var(--spring); }
+.knob i { font-size: 1.15rem; }
+button:hover .knob { transform: translate(3px, -2px) scale(1.06); }
+button:active { transform: scale(0.97); }
+.busy .knob { animation: spin 0.9s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.note { margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem; color: #FF8A68; font-weight: 500; }
+.note i { font-size: 1.2rem; }
+.note:has(span:empty) { display: none; }
+.try { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: rgb(232 236 225 / 0.5); }
+.try a { padding: 0.3rem 0.8rem; border-radius: 999px; font-family: var(--mono); font-size: 0.82rem; color: rgb(232 236 225 / 0.8); box-shadow: inset 0 0 0 1px var(--hair); transition: background 0.5s var(--glide), color 0.5s var(--glide); }
+.try a:hover { background: rgb(232 236 225 / 0.08); color: var(--bone); }
+
+.plate { position: relative; padding: 8px; border-radius: 2.75rem; background: rgb(232 236 225 / 0.04); box-shadow: inset 0 0 0 1px var(--hair), 0 60px 120px -60px rgb(0 0 0 / 0.9); rotate: 2deg; }
+.wood { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: calc(2.75rem - 8px); background: radial-gradient(70% 70% at 50% 45%, #13241B, var(--night) 75%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); }
+.wood svg { position: absolute; inset: 9%; width: 82%; height: 82%; overflow: visible; animation: turn 160s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.wood path { fill: none; stroke: rgb(232 236 225 / 0.5); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--out) forwards; animation-delay: calc(0.5s + var(--k) * 0.13s); }
+.wood path.bark { fill: color-mix(in oklab, var(--moss) 42%, var(--night)); stroke: none; opacity: 0; animation: bloom 2s var(--out) 0.3s forwards; }
+.wood path.now { stroke: var(--resin); stroke-width: 3; filter: drop-shadow(0 0 10px rgb(255 178 62 / 0.45)); }
+.wood circle { fill: var(--resin); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bloom { to { opacity: 1; } }
+.tag { position: absolute; top: 1.5rem; left: 1.6rem; font: 500 0.7rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(232 236 225 / 0.45); }
+.legend { position: absolute; left: -2.2rem; bottom: 2.2rem; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1.1rem 0.8rem 0.9rem; border-radius: 1.25rem; background: rgb(12 20 16 / 0.8); box-shadow: inset 0 0 0 1px var(--hair), 0 30px 60px -30px rgb(0 0 0 / 0.8); rotate: -2deg; font-size: 0.9rem; line-height: 1.35; }
+.legend i { font-size: 1.6rem; color: var(--resin); }
+
+.ways { padding-block: 7rem 6rem; }
+h2 { margin-top: 1.2rem; max-width: 16ch; font: 600 clamp(2.4rem, 4.8vw, 4.4rem)/0.98 var(--display); letter-spacing: -0.03em; }
+.grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
+.bezel { padding: 6px; border-radius: 2rem; background: rgb(232 236 225 / 0.035); box-shadow: inset 0 0 0 1px var(--hair); }
+.card { height: 100%; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.6rem, 3vw, 2.4rem); border-radius: calc(2rem - 6px); background: linear-gradient(180deg, rgb(232 236 225 / 0.035), transparent 45%), var(--night); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); }
+.a { grid-column: span 7; grid-row: span 2; }
+.b, .c { grid-column: span 5; }
+.card small { display: inline-flex; align-items: center; gap: 0.5rem; font: 500 0.72rem var(--body); letter-spacing: 0.18em; text-transform: uppercase; color: rgb(232 236 225 / 0.55); }
+.card small i { font-size: 1.1rem; color: var(--resin); }
+h3 { font: 600 clamp(1.6rem, 2.4vw, 2.1rem)/1.05 var(--display); letter-spacing: -0.02em; }
+.card p { color: rgb(232 236 225 / 0.66); max-width: 46ch; }
+pre { margin-top: auto; padding: 1rem 1.2rem; border-radius: 1rem; background: rgb(0 0 0 / 0.3); box-shadow: inset 0 0 0 1px rgb(232 236 225 / 0.05); font: 400 0.85rem/1.7 var(--mono); color: rgb(232 236 225 / 0.85); overflow-x: auto; }
+pre b { color: var(--resin); font-weight: 400; }
+.card a.more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; color: var(--bone); }
+.card a.more i { transition: transform 0.5s var(--spring); }
+.card a.more:hover i { transform: translate(2px, -2px); }
+ol { list-style: none; margin-top: auto; display: grid; gap: 0.1rem; }
+ol li { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0; box-shadow: 0 1px 0 rgb(232 236 225 / 0.05); }
+ol li::before { content: ""; flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; scale: calc(0.3 + var(--i) * 0.1); box-shadow: inset 0 0 0 calc(1.6px / (0.3 + var(--i) * 0.1)) color-mix(in oklab, var(--bone) calc(30% + var(--i) * 8%), transparent); }
+ol li:last-child::before { box-shadow: inset 0 0 0 2px var(--resin); }
+ol li span { flex: 1; font: 500 1.08rem var(--display); letter-spacing: -0.01em; }
+ol li b { font: 400 0.85rem var(--mono); color: rgb(232 236 225 / 0.5); }
+
+footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; box-shadow: 0 -1px 0 rgb(232 236 225 / 0.06); font-size: 0.9rem; color: rgb(232 236 225 / 0.5); position: relative; z-index: 1; }
+.links { display: flex; gap: 1.4rem; }
+.links a:hover { color: var(--bone); }
+
+.rise { animation: rise 1.2s var(--glide) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); filter: blur(10px); } }
+.js .reveal { opacity: 0; transform: translateY(56px); filter: blur(8px); transition: opacity 1s var(--out), transform 1.2s var(--glide), filter 1s var(--out); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; filter: none; }
+
+@media (max-width: 880px) {
+  nav .wide { display: none; }
+  main, footer { width: calc(100% - 2rem); }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 7rem 3rem; min-height: auto; }
+  .host { display: none; }
+  .plate, .legend { rotate: none; }
+  .legend { position: static; margin-top: 1rem; }
+  .ways { padding-block: 5rem 4rem; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .a, .b, .c { grid-column: auto; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .wood path { stroke-dashoffset: 0; }
+  .wood path.bark { opacity: 1; }
+  .js .reveal { opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7.5"/></g><circle cx="16" cy="16" r="2.8" fill="#FFB23E"/></svg>gitrings</a>
+  <a class="wide" href="#ways">Three ways in</a>
+  <a href="https://github.com/cengizhandemiir/gitrings">GitHub <i class="ph-light ph-arrow-up-right"></i></a>
+</nav>
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow rise" style="--d: 0.05s">Year in review · open source</span>
+      <h1 class="rise" style="--d: 0.15s">Every GitHub year, grown into <em>a ring.</em></h1>
+      <p class="lede rise" style="--d: 0.3s">Type a login. gitrings reads each year since the account opened, draws one ring per year and tells this year's story in slides you can share.</p>
+      <form class="rise" style="--d: 0.45s" action="/" autocomplete="off">
+        <label class="sr" for="login">GitHub login</label>
+        <div class="field">
+          <div class="core">
+            <span class="host">github.com/</span>
+            <input id="login" name="login" placeholder="your-login" autocapitalize="none" spellcheck="false" required>
+            <button type="submit">Grow my rings<span class="knob"><i class="ph-light ph-arrow-up-right"></i></span></button>
+          </div>
+        </div>
+        <p class="note" role="alert"><i class="ph-light ph-warning-circle"></i><span>__NOTE__</span></p>
+      </form>
+      <p class="try rise" style="--d: 0.6s">Try <a href="/torvalds">@torvalds</a><a href="/gaearon">@gaearon</a><a href="/sindresorhus">@sindresorhus</a></p>
+    </div>
+    <div class="plate rise" style="--d: 0.35s">
+      <div class="wood">
+        <span class="tag">One ring per year</span>
+        <svg aria-hidden="true"></svg>
+      </div>
+      <p class="legend"><i class="ph-light ph-tree"></i><span>The outer ring is this year.<br>Wider ring, busier year.</span></p>
+    </div>
+  </section>
+
+  <section class="ways" id="ways">
+    <span class="eyebrow reveal">Three ways in</span>
+    <h2 class="reveal" style="--d: 0.1s">Same rings, wherever you work.</h2>
+    <div class="grid">
+      <div class="bezel a reveal" style="--d: 0.15s">
+        <div class="card">
+          <small><i class="ph-light ph-globe-simple"></i>On the web</small>
+          <h3>Which tree was your year?</h3>
+          <p>Right here, no install. The story names the tree your contributions grew this year. It counts what the public profile shows, private work included when the profile's Private contributions setting is on.</p>
+          <ol>
+            <li style="--i: 0"><span>Seed</span><b>0</b></li>
+            <li style="--i: 1"><span>Sprout</span><b>50</b></li>
+            <li style="--i: 2"><span>Sapling</span><b>200</b></li>
+            <li style="--i: 3"><span>Birch</span><b>500</b></li>
+            <li style="--i: 4"><span>Oak</span><b>1,000</b></li>
+            <li style="--i: 5"><span>Cedar</span><b>2,000</b></li>
+            <li style="--i: 6"><span>Redwood</span><b>4,000</b></li>
+            <li style="--i: 7"><span>Sequoia</span><b>9,000</b></li>
+          </ol>
+        </div>
+      </div>
+      <div class="bezel b reveal" style="--d: 0.25s">
+        <div class="card">
+          <small><i class="ph-light ph-terminal-window"></i>In your terminal</small>
+          <h3>Your token, every repo.</h3>
+          <p>Reads with your own token, so private repositories count in full, languages included.</p>
+          <pre><b>$</b> pip install gitrings
+<b>$</b> gitrings your-login --story year.html</pre>
+          <a class="more" href="https://github.com/cengizhandemiir/gitrings#usage">All options <i class="ph-light ph-arrow-up-right"></i></a>
+        </div>
+      </div>
+      <div class="bezel c reveal" style="--d: 0.35s">
+        <div class="card">
+          <small><i class="ph-light ph-github-logo"></i>On your profile</small>
+          <h3>Fresh rings every night.</h3>
+          <p>A GitHub Action redraws light and dark rings for your profile README while you sleep.</p>
+          <pre><b>uses:</b> cengizhandemiir/gitrings@main</pre>
+          <a class="more" href="https://github.com/cengizhandemiir/gitrings#daily-card-in-your-profile-readme">Set it up <i class="ph-light ph-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span class="mark">gitrings</span>
+  <span>Public profile data only. Nothing is stored.</span>
+  <p class="links">
+    <a href="https://github.com/cengizhandemiir/gitrings">GitHub</a>
+    <a href="https://pypi.org/project/gitrings/">PyPI</a>
+    <a href="https://github.com/cengizhandemiir/gitrings/blob/main/LICENSE">MIT</a>
+  </p>
+</footer>
+<script>
+const svg = document.querySelector(".wood svg");
+const N = 180;
+let seed = 11;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const shape = (radii) => radii.map((r, i) => `${i ? "L" : "M"}${(r * Math.cos((i / N) * 2 * Math.PI)).toFixed(1)},${(r * Math.sin((i / N) * 2 * Math.PI)).toFixed(1)}`).join("") + "Z";
+let edge = Array(N).fill(14);
+const rings = [];
+for (let k = 0; k < 9; k++) {
+  const width = 8 + rand() * 18, a = rand() * 7, b = rand() * 7;
+  edge = edge.map((r, i) => r + width * (1 + 0.3 * Math.sin((4 * Math.PI * i) / N + a) + 0.12 * Math.sin((10 * Math.PI * i) / N + b)));
+  rings.push(`<path pathLength="1" style="--k: ${k}"${k === 8 ? ' class="now"' : ""} d="${shape(edge)}"/>`);
+}
+const reach = Math.max(...edge);
+svg.setAttribute("viewBox", `${-reach} ${-reach} ${2 * reach} ${2 * reach}`);
+svg.innerHTML = `<path class="bark" d="${shape(edge)}"/>${rings.join("")}<circle r="5"/>`;
+
+const form = document.querySelector("form");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const login = form.login.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/^@/, "").split(/[/?#]/)[0];
+  if (!login) return form.login.focus();
+  form.classList.add("busy");
+  form.querySelector("button").firstChild.textContent = "Counting rings";
+  form.querySelector(".knob i").className = "ph-light ph-circle-notch";
+  location.href = "/" + encodeURIComponent(login);
+});
+addEventListener("pageshow", () => {
+  form.classList.remove("busy");
+  form.querySelector("button").firstChild.textContent = "Grow my rings";
+  form.querySelector(".knob i").className = "ph-light ph-arrow-up-right";
+});
+
+const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+  if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach((el) => seen.observe(el));
+</script>
+</body>
+</html>

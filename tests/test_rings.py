@@ -1,8 +1,10 @@
 import io
+from datetime import date
+from urllib.error import URLError
 
 import pytest
 
-from gitrings import github, gitlab
+from gitrings import github, gitlab, web
 from gitrings.rings import Profile, Ring, boundaries, widths
 from gitrings.story import summarize
 from gitrings.svg import forest, render
@@ -69,3 +71,25 @@ def test_gitlab_events_join_their_days(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("urllib.request.urlopen", lambda _: next(pages))
     rings = gitlab.add(RINGS[1:], "mona", "", "https://gitlab.example")
     assert rings[0].days[:3] == (3, 5, 3) and [r.total for r in rings] == [1097, 500]
+
+
+def test_web_serves_stories_and_explains_misses(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fetch(login: str, token: str, today: date) -> tuple[Profile, list[Ring]]:
+        if login == "octocat":
+            return Profile("octocat", "Mona", "", {}, [], 0), RINGS
+        raise {"ghost": RuntimeError([{"type": "NOT_FOUND"}])}.get(login, URLError("down"))
+
+    monkeypatch.setattr(web, "fetch", fetch)
+    monkeypatch.setenv("GITHUB_TOKEN", "token")
+    pages = {
+        "/": "your-login",
+        "/octocat": '"login":"octocat"',
+        "/ghost": "no GitHub user called ghost",
+        "/a.php": "no GitHub user called a.php",
+        "/hubot": "GitHub is busy",
+    }
+    sent: list[str] = []
+    for path, text in pages.items():
+        body = web.app({"PATH_INFO": path}, lambda status, _: sent.append(status))
+        assert text in body[0].decode()
+    assert sent == ["200 OK", "200 OK", "404 Not Found", "404 Not Found", "503 Service Unavailable"]
