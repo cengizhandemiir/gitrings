@@ -1,5 +1,6 @@
 import pytest
 
+from gitrings import github
 from gitrings.rings import Profile, Ring, boundaries, widths
 from gitrings.story import summarize
 from gitrings.svg import forest, render
@@ -35,3 +36,18 @@ def test_forest_rows_every_tree() -> None:
     svg = forest([("octocat", RINGS), ("hubot", RINGS[:2])] + [("mona", RINGS)] * 3, "dark")
     assert "@octocat" in svg and "@hubot" in svg and 'width="1760" height="1200"' in svg
     assert svg.count("contributions</title>") == 14
+
+
+def test_checkup_names_what_keeps_work_out(monkeypatch: pytest.MonkeyPatch) -> None:
+    headers = {"/user": {"X-OAuth-Scopes": "repo, user"}, "/user/repos?per_page=1": {}}
+    emails = [
+        {"email": "Me@Work.dev", "verified": True},
+        {"email": "me@home.dev", "verified": False},
+    ]
+    monkeypatch.setattr(github, "_get", lambda _, path: (emails, headers.get(path, {})))
+    assert [ok for ok, _ in github.checkup("token", "me@work.dev")] == [True, True, True]
+    headers["/user"] = {"X-OAuth-Scopes": "repo"}
+    headers["/user/repos?per_page=1"] = {"X-GitHub-SSO": "partial-results; organizations=7,9"}
+    findings = github.checkup("token", "me@home.dev")
+    assert [ok for ok, _ in findings] == [False, False, False]
+    assert "read:user" in findings[0][1] and "2 organisation" in findings[1][1]

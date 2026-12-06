@@ -1,12 +1,15 @@
 import json
+import urllib.error
 import urllib.request
 from datetime import date
+from email.message import Message
 from itertools import batched
 from typing import Any
 
 from gitrings.rings import Profile, Ring
 
 API = "https://api.github.com/graphql"
+REST = "https://api.github.com"
 PROFILE = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
@@ -97,3 +100,46 @@ def fetch(login: str, token: str, today: date) -> tuple[Profile, list[Ring]]:
         )
         rings.append(Ring(end.year, days))
     return profile, rings
+
+
+def _get(token: str, path: str) -> tuple[Any, Message]:
+    request = urllib.request.Request(
+        REST + path, headers={"Authorization": f"bearer {token}", "User-Agent": "gitrings"}
+    )
+    with urllib.request.urlopen(request) as response:
+        return json.load(response), response.headers
+
+
+def checkup(token: str, git_email: str) -> list[tuple[bool, str]]:
+    """What keeps work out of the rings: token scopes, SSO authorisation, the git commit email."""
+    listed = _get(token, "/user")[1].get("X-OAuth-Scopes")
+    scopes = {scope.strip() for scope in (listed or "").split(",")}
+    scopes |= {"read:user"} if "user" in scopes else set()
+    missing = " and ".join(sorted({"repo", "read:user"} - scopes))
+    if listed is None:
+        findings = [(False, "fine-grained and app tokens hide their scopes: use a classic token")]
+    elif missing:
+        findings = [(False, f"token lacks {missing}: private work counts only as a total")]
+    else:
+        findings = [(True, "token has repo and read:user")]
+    sso = _get(token, "/user/repos?per_page=1")[1].get("X-GitHub-SSO", "")
+    if orgs := sso.partition("organizations=")[2]:
+        blocked = f"{len(orgs.split(','))} organisation(s)"
+        findings.append(
+            (False, f"SSO keeps out {blocked}: authorise at https://github.com/settings/tokens")
+        )
+    else:
+        findings.append((True, "no organisation is waiting for SSO authorisation"))
+    try:
+        emails = _get(token, "/user/emails")[0]
+    except urllib.error.HTTPError:
+        findings.append((False, "the token needs user:email to check your git email"))
+        return findings
+    if git_email.lower() in {entry["email"].lower() for entry in emails if entry["verified"]}:
+        findings.append((True, f"git commits as {git_email}, a verified email of yours"))
+    else:
+        unknown = git_email or "(no user.email)"
+        findings.append(
+            (False, f"commits as {unknown} go uncounted: https://github.com/settings/emails")
+        )
+    return findings

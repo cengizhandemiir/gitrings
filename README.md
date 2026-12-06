@@ -36,6 +36,8 @@ The card draws itself ring by ring when the README loads, and holds still for re
 
 The token comes from `GITHUB_TOKEN`, or from `gh auth token` when that is unset. For private contributions to be counted in detail, a classic token needs the `repo` and `user` scopes; without the user scope GitHub reports private work only as an anonymous total.
 
+`gitrings --doctor` checks what keeps work out of the rings: whether the token has `repo` and `read:user`, whether an organisation's SAML SSO is still waiting for the token to be authorised, and whether `git config user.email` is a verified email on your account (GitHub only counts commits from those; the check needs `user:email`). It prints `ok` or `fix` per line and exits 1 if anything needs fixing.
+
 ## License
 
 MIT

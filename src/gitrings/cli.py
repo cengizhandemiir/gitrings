@@ -5,26 +5,35 @@ from datetime import date
 from pathlib import Path
 
 from gitrings import story, svg
-from gitrings.github import fetch
+from gitrings.github import checkup, fetch
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="gitrings", description="Draw your GitHub years as tree rings."
     )
-    parser.add_argument("login")
+    parser.add_argument("login", nargs="?")
     parser.add_argument("--theme", choices=sorted(svg.THEMES), default="light")
     parser.add_argument("--out", type=Path, default=Path("gitrings.svg"))
     parser.add_argument("--story", type=Path, help="also write the animated year story")
     parser.add_argument("--vs", metavar="LOGIN", help="also draw your rings next to LOGIN's")
     parser.add_argument("--forest", nargs="+", metavar="LOGIN", help="also draw your team's forest")
+    parser.add_argument("--doctor", action="store_true", help="check token, SSO and git email")
     args = parser.parse_args()
+    if not (args.login or args.doctor):
+        parser.error("the following arguments are required: login")
     token = (
         os.environ.get("GITHUB_TOKEN")
         or subprocess.run(
             ["gh", "auth", "token"], capture_output=True, text=True, check=True
         ).stdout.strip()
     )
+    if args.doctor:
+        git = subprocess.run(["git", "config", "user.email"], capture_output=True, text=True)
+        findings = checkup(token, git.stdout.strip())
+        for ok, finding in findings:
+            print("ok " if ok else "fix", finding)
+        raise SystemExit(0 if all(ok for ok, _ in findings) else 1)
     profile, rings = fetch(args.login, token, date.today())
     args.out.write_text(svg.render(args.login, rings, args.theme))
     print(f"{args.out}: {len(rings)} rings")
