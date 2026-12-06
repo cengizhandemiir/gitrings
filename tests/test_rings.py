@@ -1,6 +1,7 @@
 import pytest
 
-from gitrings.rings import Ring, boundaries, widths
+from gitrings.rings import Profile, Ring, boundaries, widths
+from gitrings.story import summarize
 from gitrings.svg import forest, render
 
 RINGS = [Ring(2024, (0,) * 366), Ring(2025, (3,) * 365), Ring(2026, (5,) * 100)]
@@ -19,6 +20,15 @@ def test_render_titles_each_ring() -> None:
     svg = render("octocat", RINGS)
     assert svg.count("contributions</title>") == 3
     assert "2025 · 1,095 contributions" in svg
+
+
+def test_story_reads_the_last_ring() -> None:
+    days = (0,) * 200 + (2,) * 30 + (0,) * 10 + (1,) * 100
+    profile = Profile("octocat", "Mona", "", {}, [], 0)
+    data = summarize(profile, [Ring(2025, (0,) * 365), Ring(2026, days)])
+    assert data["streak"] == {"days": 100, "start": "2026-08-29", "end": "2026-12-06"}
+    assert data["months"] == [0] * 6 + [24, 39, 30, 31, 30, 6]
+    assert (data["tree"], data["persona"], data["previous"]) == ("Sprout", "late", 0)
 
 
 def test_forest_rows_every_tree() -> None:

@@ -23,7 +23,7 @@ Early prototype:
 
 ```bash
 pip install -e .
-gitrings <login> --theme dark --out rings.svg
+gitrings <login> --theme dark --out rings.svg --story year.html
 ```
 
 The card draws itself ring by ring when the README loads, and holds still for readers who ask for reduced motion.
@@ -31,6 +31,8 @@ The card draws itself ring by ring when the README loads, and holds still for re
 `--vs <login>` also writes `rings-vs-<login>.svg`: your tree next to someone else's, both on one scale, so the busier history draws the wider trunk. The other tree shows only what GitHub makes public for that account.
 
 `--forest <login> [<login> ...]` also writes `rings-forest.svg`: your tree and theirs on that same shared scale, four to a row, for a team page or a team README. Put `--forest` after your own login. Each account costs one GitHub request for every three years it has existed, so a team of five long-time users takes under a minute.
+
+`--story` also writes `year.html`, a tap-through story of the current year: your ring, its size class, the month and weekday it grew most, its shape, your longest run, what it is made of and which languages fed it, ending in a card studio: four layouts (Trunk, Bento, Headline and a 1600×900 Wide one) in five colourways, saved, copied or shared as a PNG, plus the command and Markdown that put the animated SVG in your profile README. The soundtrack starts off; the sound button cycles through three moods (Forest, Lofi, Pulse), all generated in the browser with the Web Audio API, and in each the melody follows your weekly contribution counts, so there is nothing to download or license. The page holds the same daily counts and totals as the card, plus language names and your avatar URL; it loads fonts from Fontshare and Bunny Fonts and icons from unpkg.
 
 The token comes from `GITHUB_TOKEN`, or from `gh auth token` when that is unset. For private contributions to be counted in detail, a classic token needs the `repo` and `user` scopes; without the user scope GitHub reports private work only as an anonymous total.
 

@@ -33,4 +33,4 @@ root_package = "gitrings"
 [[tool.importlinter.contracts]]
 name = "Renderer and GitHub client never import each other"
 type = "layers"
-layers = ["gitrings.cli", "gitrings.svg | gitrings.github", "gitrings.rings"]
+layers = ["gitrings.cli", "gitrings.svg | gitrings.story | gitrings.github", "gitrings.rings"]
