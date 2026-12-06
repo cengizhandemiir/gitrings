@@ -104,6 +104,15 @@ button:active { transform: scale(0.97); }
 .try { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: rgb(232 236 225 / 0.5); }
 .try a { padding: 0.3rem 0.8rem; border-radius: 999px; font-family: var(--mono); font-size: 0.82rem; color: rgb(232 236 225 / 0.8); box-shadow: inset 0 0 0 1px var(--hair); transition: background 0.5s var(--glide), color 0.5s var(--glide); }
 .try a:hover { background: rgb(232 236 225 / 0.08); color: var(--bone); }
+.github { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.45rem 1.1rem 0.45rem 0.45rem; border-radius: 999px; background: color-mix(in oklab, var(--resin) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--resin) 38%, transparent); transition: background 0.5s var(--glide), transform 0.5s var(--spring); }
+.github:hover { background: color-mix(in oklab, var(--resin) 15%, transparent); }
+.github:active { transform: scale(0.97); }
+.github > i:first-child { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--resin); color: var(--night); font-size: 1.35rem; }
+.github b { display: block; font-weight: 700; line-height: 1.2; }
+.github small { display: block; font-size: 0.82rem; color: rgb(232 236 225 / 0.6); }
+.github > i:last-child { color: var(--resin); font-size: 1.1rem; transition: transform 0.6s var(--spring); }
+.github:hover > i:last-child { transform: translateX(4px); }
+.fine { margin-top: 0.7rem; max-width: 34rem; font-size: 0.8rem; color: rgb(232 236 225 / 0.42); text-wrap: pretty; }
 
 .plate { position: relative; padding: 8px; border-radius: 2.75rem; background: rgb(232 236 225 / 0.04); box-shadow: inset 0 0 0 1px var(--hair), 0 60px 120px -60px rgb(0 0 0 / 0.9); rotate: 2deg; }
 .wood { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: calc(2.75rem - 8px); background: radial-gradient(70% 70% at 50% 45%, #13241B, var(--night) 75%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); }
@@ -192,7 +201,9 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
         </div>
         <p class="note" role="alert"><i class="ph-light ph-warning-circle"></i><span>__NOTE__</span></p>
       </form>
-      <p class="try rise" style="--d: 0.6s">Try <a href="/torvalds">@torvalds</a><a href="/gaearon">@gaearon</a><a href="/sindresorhus">@sindresorhus</a></p>
+      <a class="github rise" style="--d: 0.55s" href="/auth"><i class="ph-light ph-github-logo"></i><span><b>Sign in with GitHub</b><small>Your own story, private repositories included</small></span><i class="ph-light ph-arrow-right"></i></a>
+      <p class="fine rise" style="--d: 0.6s">GitHub asks for repository access; gitrings reads once, then revokes the token. Organisation repositories count once the organisation approves gitrings.</p>
+      <p class="try rise" style="--d: 0.65s">Try <a href="/torvalds">@torvalds</a><a href="/gaearon">@gaearon</a><a href="/sindresorhus">@sindresorhus</a></p>
     </div>
     <div class="plate rise" style="--d: 0.35s">
       <div class="wood">
@@ -211,7 +222,7 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
         <div class="card">
           <small><i class="ph-light ph-globe-simple"></i>On the web</small>
           <h3>Which tree was your year?</h3>
-          <p>Right here, no install. The story names the tree your contributions grew this year. It counts what the public profile shows, private work included when the profile's Private contributions setting is on.</p>
+          <p>Right here, no install. The story names the tree your contributions grew this year. It counts what the public profile shows, private work included when the profile's Private contributions setting is on. Sign in to break your own private work down by language.</p>
           <ol>
             <li style="--i: 0"><span>Seed</span><b>0</b></li>
             <li style="--i: 1"><span>Sprout</span><b>50</b></li>
@@ -248,7 +259,7 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
 </main>
 <footer>
   <span class="mark">gitrings</span>
-  <span>Public profile data only. Nothing is stored.</span>
+  <span>Public profile data, or your own after you sign in. Nothing is stored.</span>
   <p class="links">
     <a href="https://github.com/cengizhandemiir/gitrings">GitHub</a>
     <a href="https://pypi.org/project/gitrings/">PyPI</a>
