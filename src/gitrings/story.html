@@ -819,7 +819,7 @@ const SLIDES = [
     },
   },
   {
-    tone: "moss", level: 3, time: 7, name: "shape", seal: [80, 92],
+    tone: "moss", level: 3, time: 7, name: "shape",
     html: () => `
       <p class="kicker rise" style="--i:0">Your ${Y} ring has a shape.</p>
       <h2 class="big rise" style="--i:1;font-size:17cqw;margin:2cqw 0 3cqw">${PERSONAS[D.persona][0]}</h2>
@@ -846,7 +846,7 @@ const SLIDES = [
     },
   },
   {
-    tone: "ember", level: 3, time: 8.5, name: "made", seal: [78, 70], when: () => kinds.length > 0,
+    tone: "ember", level: 3, time: 8.5, name: "made", when: () => kinds.length > 0,
     html: () => {
       const max = Math.max(...kinds.map(([, v]) => v));
       const parts = kinds.map(([, v]) => fmt(v)).join(" + ");
@@ -866,7 +866,7 @@ const SLIDES = [
     },
   },
   {
-    tone: "bone", level: 3, time: 7, name: "languages", seal: [84, 74], when: () => languages.rows.length > 0 && languages.commits > 0,
+    tone: "bone", level: 3, time: 7, name: "languages", when: () => languages.rows.length > 0 && languages.commits > 0,
     html: () => {
       const lead = languages.rows[0];
       const pct = (v) => { const p = (v / languages.commits) * 100; return p > 0 && p < 1 ? "<1" : Math.round(p); };
@@ -1175,7 +1175,8 @@ function go(i, origin) {
     }
   });
   story.style.color = getComputedStyle(el).color;
-  seal.style.cssText = `--sx:${s.seal?.[0] ?? 50};--sy:${s.seal?.[1] ?? 50};--sr:${i * 75}deg;--ss:${s.seal ? 1 : 0};color:${INK[s.tone][1]}`;
+  seal.style.cssText = `--sx:${s.seal?.[0] ?? 50};--sy:${s.seal?.[1] ?? 50};--sr:${i * 75}deg;--ss:${s.seal && !s.tease ? 1 : 0};color:${INK[s.tone][1]}`;
+  if (s.seal && s.tease) setTimeout(() => index === i && seal.style.setProperty("--ss", 1), 2400);
   document.body.style.setProperty("--glow", TONES[s.tone]);
   soundBtn.style.color = "";
   prevBtn.disabled = i === 0;
