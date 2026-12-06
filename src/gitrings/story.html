@@ -872,7 +872,7 @@ const SLIDES = [
       const pct = (v) => { const p = (v / languages.commits) * 100; return p > 0 && p < 1 ? "<1" : Math.round(p); };
       return `
       <h2 class="headline rise" style="--i:0">Mostly ${esc(lead.name)}.</h2>
-      <p class="sub rise" style="--i:1">${esc(lead.name)} repositories got <strong>${pct(lead.commits)}%</strong> of your ${fmt(languages.commits)} commits in ${Y}.</p>
+      <p class="sub rise" style="--i:1">${esc(lead.name)} repositories got <strong>${pct(lead.commits)}%</strong> of your ${fmt(languages.commits)}${D.kinds.restricted ? " public" : ""} commits in ${Y}.</p>
       <div class="donut-wrap rise" style="--i:2">${donut(languages.rows, languages.commits)}<div class="donut-center"><b class="num">${pct(lead.commits)}%</b><span class="mono">${esc(lead.name)}</span></div></div>
       <ul class="legend">${languages.rows.map((l, i) => `<li class="rise" style="--i:${3 + i * 0.3};--c:${esc(l.color)}"><u></u><span>${esc(l.name)}</span><span class="mono num">${pct(l.commits)}%</span></li>`).join("")}</ul>`;
     },
