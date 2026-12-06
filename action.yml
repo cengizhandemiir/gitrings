@@ -1,0 +1,39 @@
+name: gitrings
+description: Redraw your GitHub years as tree rings every day, on a side branch your README links to.
+branding:
+  icon: disc
+  color: green
+inputs:
+  login:
+    description: Whose rings to draw.
+    default: ${{ github.repository_owner }}
+  token:
+    description: Token that reads the contributions. A classic token with repo and read:user counts private work in detail; empty uses the workflow token.
+    default: ""
+  branch:
+    description: Branch the cards are pushed to. Its history is replaced on every run.
+    default: gitrings
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install --quiet "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        LOGIN: ${{ inputs.login }}
+        GITHUB_TOKEN: ${{ inputs.token || github.token }}
+        BRANCH: ${{ inputs.branch }}
+        PUSH_TOKEN: ${{ github.token }}
+      run: |
+        cd "$(mktemp -d)"
+        gitrings "$LOGIN" --theme light --out gitrings.svg
+        gitrings "$LOGIN" --theme dark --out gitrings-dark.svg
+        git init --quiet --initial-branch "$BRANCH"
+        git add gitrings.svg gitrings-dark.svg
+        git -c user.name="github-actions[bot]" \
+          -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+          commit --quiet --message "Redraw gitrings"
+        git push --quiet --force "https://x-access-token:$PUSH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:$BRANCH"

@@ -415,10 +415,24 @@ svg.chart { display: block; overflow: visible; }
           <button class="pill soft" type="button" data-out="share" hidden><i class="ph-light ph-share-network"></i><span>Share</span></button>
         </div>
         <p class="label">ADD TO YOUR GITHUB README</p>
-        <p>Run this in your profile repository and commit the SVG. It draws itself in on your profile page.</p>
-        <div class="code"><code data-cmd></code><button type="button" data-copy-text>Copy</button></div>
+        <p>Save this workflow in your profile repository. Every day it redraws your card on a gitrings branch; the second line puts it in your README, dark or light to match the reader.</p>
+        <div class="code"><code data-copy="name: gitrings
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: cengizhandemiir/gitrings@main
+        with:
+          token: ${{ secrets.GITRINGS_TOKEN }}
+">.github/workflows/gitrings.yml</code><button type="button" data-copy-text>Copy</button></div>
         <div class="code"><code data-md></code><button type="button" data-copy-text>Copy</button></div>
-        <p class="note">Needs a GitHub token in GITHUB_TOKEN or the gh CLI. The README card comes in dark or light.</p>
+        <p class="note">Public work counts as it is. To count private work in detail, save a classic token with repo and read:user as the GITRINGS_TOKEN secret.</p>
       </div>
     </div>
   </main>
@@ -1265,9 +1279,8 @@ function flash(el, text) {
 }
 
 function openSheet() {
-  const theme = ["night", "moss"].includes(PALETTES[studio.palette][1]) ? "dark" : "light";
-  sheet.querySelector("[data-cmd]").textContent = `gitrings ${D.login} --theme ${theme} --out gitrings.svg`;
-  sheet.querySelector("[data-md]").textContent = `![@${D.login}'s GitHub years as tree rings](gitrings.svg)`;
+  const raw = `https://raw.githubusercontent.com/${D.login}/${D.login}/gitrings/gitrings`;
+  sheet.querySelector("[data-md]").textContent = `<picture><source media="(prefers-color-scheme: dark)" srcset="${raw}-dark.svg"><img alt="@${D.login}'s GitHub years as tree rings" src="${raw}.svg"></picture>`;
   sheet.hidden = false;
   sheet.querySelector("[data-out]").focus();
   png(studio.style, studio.palette).catch(() => {});
@@ -1306,7 +1319,8 @@ sheet.addEventListener("click", async (e) => {
   if (out) return deliver(out);
   const copy = e.target.closest("[data-copy-text]");
   if (copy) {
-    await navigator.clipboard.writeText(copy.previousElementSibling.textContent);
+    const code = copy.previousElementSibling;
+    await navigator.clipboard.writeText(code.dataset.copy ?? code.textContent);
     flash(copy, "Copied");
   }
 });

@@ -34,11 +34,41 @@ The card draws itself ring by ring when the README loads, and holds still for re
 
 `--gitlab <user>` adds that GitLab account's events to the same rings, day by day, counted the way GitLab's own calendar counts them. GitLab deletes events older than three years, so older rings stay GitHub-only. `GITLAB_URL` points at a self-managed instance (default `https://gitlab.com`), and `GITLAB_TOKEN`, a token with `read_user`, counts private projects too; without it GitLab shows only public events, and GitLab.com blocks anonymous requests from an IP address for an hour after a few dozen.
 
-`--story` also writes `year.html`, a tap-through story of the current year: your ring, its size class, the month and weekday it grew most, its shape, your longest run, what it is made of and which languages fed it, ending in a card studio: four layouts (Trunk, Bento, Headline and a 1600×900 Wide one) in five colourways, saved, copied or shared as a PNG, plus the command and Markdown that put the animated SVG in your profile README. The soundtrack starts off; the sound button cycles through three moods (Forest, Lofi, Pulse), all generated in the browser with the Web Audio API, and in each the melody follows your weekly contribution counts, so there is nothing to download or license. The page holds the same daily counts and totals as the card, plus language names and your avatar URL; it loads fonts from Fontshare and Bunny Fonts and icons from unpkg.
+`--story` also writes `year.html`, a tap-through story of the current year: your ring, its size class, the month and weekday it grew most, its shape, your longest run, what it is made of and which languages fed it, ending in a card studio: four layouts (Trunk, Bento, Headline and a 1600×900 Wide one) in five colourways, saved, copied or shared as a PNG, plus the workflow and the snippet that keep the animated card in your profile README. The soundtrack starts off; the sound button cycles through three moods (Forest, Lofi, Pulse), all generated in the browser with the Web Audio API, and in each the melody follows your weekly contribution counts, so there is nothing to download or license. The page holds the same daily counts and totals as the card, plus language names and your avatar URL; it loads fonts from Fontshare and Bunny Fonts and icons from unpkg.
 
 The token comes from `GITHUB_TOKEN`, or from `gh auth token` when that is unset. For private contributions to be counted in detail, a classic token needs the `repo` and `user` scopes; without the user scope GitHub reports private work only as an anonymous total.
 
 `gitrings --doctor` checks what keeps work out of the rings: whether the token has `repo` and `read:user`, whether an organisation's SAML SSO is still waiting for the token to be authorised, and whether `git config user.email` is a verified email on your account (GitHub only counts commits from those; the check needs `user:email`). It prints `ok` or `fix` per line and exits 1 if anything needs fixing.
+
+### Daily card in your profile README
+
+Save this as `.github/workflows/gitrings.yml` in your profile repository (`<login>/<login>`):
+
+```yaml
+name: gitrings
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: cengizhandemiir/gitrings@main
+        with:
+          token: ${{ secrets.GITRINGS_TOKEN }}
+```
+
+Every day it draws `gitrings.svg` and `gitrings-dark.svg` and force-pushes them as the only commit on a `gitrings` branch, so the repository does not grow. Without a `GITRINGS_TOKEN` secret it reads with the workflow's own token, which sees public work; a classic token with `repo` and `read:user` counts private work in detail. Inputs: `login` (default: the repository owner), `token`, `branch` (default: `gitrings`). Then put the card in your README, dark or light to match the reader:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<login>/<login>/gitrings/gitrings-dark.svg">
+  <img alt="@<login>'s GitHub years as tree rings" src="https://raw.githubusercontent.com/<login>/<login>/gitrings/gitrings.svg">
+</picture>
+```
 
 ## License
 
