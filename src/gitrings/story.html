@@ -1151,7 +1151,8 @@ function go(i, origin) {
   const old = els[index];
   const el = els[i];
   const s = SLIDES[i];
-  el.classList.remove("is-on", "is-entering", "is-current");
+  els.forEach((e) => e !== old && e.classList.remove("is-on", "is-entering", "is-current"));
+  old?.classList.replace("is-entering", "is-current");
   void el.offsetWidth;
   const box = story.getBoundingClientRect();
   el.style.setProperty("--x", origin ? `${origin[0] - box.left}px` : "50%");
