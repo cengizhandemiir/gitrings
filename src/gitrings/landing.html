@@ -114,8 +114,13 @@ button:active { transform: scale(0.97); }
 .github:hover > i:last-child { transform: translateX(4px); }
 .fine { margin-top: 0.7rem; max-width: 34rem; font-size: 0.8rem; color: rgb(232 236 225 / 0.42); text-wrap: pretty; }
 
-.plate { position: relative; padding: 8px; border-radius: 2.75rem; background: rgb(232 236 225 / 0.04); box-shadow: inset 0 0 0 1px var(--hair), 0 60px 120px -60px rgb(0 0 0 / 0.9); rotate: 2deg; }
-.wood { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: calc(2.75rem - 8px); background: radial-gradient(70% 70% at 50% 45%, #13241B, var(--night) 75%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); }
+.plate { position: relative; padding: 8px; border-radius: 2.75rem; background: rgb(232 236 225 / 0.04); box-shadow: inset 0 0 0 1px var(--hair), 0 60px 120px -60px rgb(0 0 0 / 0.9); rotate: 2deg; perspective: 1100px; }
+.wood { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: calc(2.75rem - 8px); background: radial-gradient(70% 70% at 50% 45%, #13241B, var(--night) 75%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); transform: rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)); transition: transform 0.8s var(--out); touch-action: pan-y; cursor: grab; }
+.wood:active { cursor: grabbing; }
+.wood::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(45% 45% at var(--mx, 50%) var(--my, 50%), rgb(255 178 62 / 0.1), transparent 70%); transition: opacity 0.6s var(--out); }
+.wood:hover::after { opacity: 1; }
+.tag.hint { left: auto; right: 1.6rem; transition: opacity 0.8s var(--out); }
+.touched .hint { opacity: 0; }
 .wood svg { position: absolute; inset: 9%; width: 82%; height: 82%; overflow: visible; animation: turn 160s linear infinite; }
 @keyframes turn { to { transform: rotate(1turn); } }
 .wood path { fill: none; stroke: rgb(232 236 225 / 0.5); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--out) forwards; animation-delay: calc(0.5s + var(--k) * 0.13s); }
@@ -131,7 +136,7 @@ button:active { transform: scale(0.97); }
 .ways { padding-block: 7rem 6rem; }
 h2 { margin-top: 1.2rem; max-width: 16ch; font: 600 clamp(2.4rem, 4.8vw, 4.4rem)/0.98 var(--display); letter-spacing: -0.03em; }
 .grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
-.bezel { padding: 6px; border-radius: 2rem; background: rgb(232 236 225 / 0.035); box-shadow: inset 0 0 0 1px var(--hair); }
+.bezel { padding: 6px; border-radius: 2rem; background: radial-gradient(22rem circle at var(--mx, -100%) var(--my, -100%), color-mix(in oklab, var(--resin) 45%, transparent), transparent 60%), rgb(232 236 225 / 0.035);box-shadow: inset 0 0 0 1px var(--hair); }
 .card { height: 100%; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.6rem, 3vw, 2.4rem); border-radius: calc(2rem - 6px); background: linear-gradient(180deg, rgb(232 236 225 / 0.035), transparent 45%), var(--night); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); }
 .a { grid-column: span 7; grid-row: span 2; }
 .b, .c { grid-column: span 5; }
@@ -273,15 +278,102 @@ let seed = 11;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const shape = (radii) => radii.map((r, i) => `${i ? "L" : "M"}${(r * Math.cos((i / N) * 2 * Math.PI)).toFixed(1)},${(r * Math.sin((i / N) * 2 * Math.PI)).toFixed(1)}`).join("") + "Z";
 let edge = Array(N).fill(14);
-const rings = [];
+const layers = [];
 for (let k = 0; k < 9; k++) {
   const width = 8 + rand() * 18, a = rand() * 7, b = rand() * 7;
   edge = edge.map((r, i) => r + width * (1 + 0.3 * Math.sin((4 * Math.PI * i) / N + a) + 0.12 * Math.sin((10 * Math.PI * i) / N + b)));
-  rings.push(`<path pathLength="1" style="--k: ${k}"${k === 8 ? ' class="now"' : ""} d="${shape(edge)}"/>`);
+  layers.push(edge);
 }
 const reach = Math.max(...edge);
 svg.setAttribute("viewBox", `${-reach} ${-reach} ${2 * reach} ${2 * reach}`);
-svg.innerHTML = `<path class="bark" d="${shape(edge)}"/>${rings.join("")}<circle r="5"/>`;
+svg.innerHTML = `<path class="bark"/>${layers.map((_, k) => `<path pathLength="1" style="--k: ${k}"${k === 8 ? ' class="now"' : ""}/>`).join("")}<circle r="5"/>`;
+const paths = [...svg.querySelectorAll("path")];
+const draw = (bend) => paths.forEach((path, j) => path.setAttribute("d", shape(layers.at(j - 1).map((r, i) => r + bend(r, (i / N) * 360)))));
+draw(() => 0);
+
+const wood = document.querySelector(".wood");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  svg.style.animation = "none";
+  wood.insertAdjacentHTML("beforeend", '<span class="tag hint">Drag it · tap it</span>');
+  const gap = (a, b) => ((a - b + 540) % 360) - 180;
+  let turn = 0, speed = 0.00225, hover = 0, aim = 0, bent = false, drag = null, last = performance.now();
+  let at = { r: 0, a: 0 }, ripples = [];
+  const locate = (e) => {
+    const box = wood.getBoundingClientRect();
+    const x = e.clientX - box.left - box.width / 2, y = e.clientY - box.top - box.height / 2;
+    return { r: (Math.hypot(x, y) * 2 * reach) / (0.82 * box.width), a: (Math.atan2(y, x) * 180) / Math.PI, x: x / box.width, y: y / box.height };
+  };
+  wood.addEventListener("pointermove", (e) => {
+    at = locate(e);
+    aim = 1;
+    wood.style.setProperty("--mx", `${(at.x + 0.5) * 100}%`);
+    wood.style.setProperty("--my", `${(at.y + 0.5) * 100}%`);
+    if (e.pointerType === "mouse") {
+      wood.style.setProperty("--tx", `${at.x * 12}deg`);
+      wood.style.setProperty("--ty", `${-at.y * 12}deg`);
+    }
+    if (drag) {
+      const step = gap(at.a, drag.a), now = performance.now();
+      turn += step;
+      drag = { a: at.a, t: now, v: step / Math.max(1, now - drag.t), moved: drag.moved + Math.abs(step) };
+    }
+  });
+  wood.addEventListener("pointerleave", () => {
+    aim = 0;
+    wood.style.setProperty("--tx", "0deg");
+    wood.style.setProperty("--ty", "0deg");
+  });
+  wood.addEventListener("pointerdown", (e) => {
+    at = locate(e);
+    drag = { a: at.a, t: performance.now(), v: 0, moved: 0 };
+    wood.setPointerCapture(e.pointerId);
+    wood.classList.add("touched");
+  });
+  wood.addEventListener("pointerup", () => {
+    if (drag && drag.moved < 3) ripples.push({ t: performance.now(), a: at.a - turn });
+    else if (drag) speed = Math.max(-0.6, Math.min(0.6, drag.v));
+    drag = null;
+  });
+  wood.addEventListener("pointercancel", () => (drag = null));
+  const frame = (now) => {
+    const dt = Math.min(50, now - last);
+    last = now;
+    if (!drag) {
+      speed += (0.00225 - speed) * (1 - Math.exp(-dt / 900));
+      turn += speed * dt;
+    }
+    hover += (aim - hover) * (1 - Math.exp(-dt / 160));
+    ripples = ripples.filter((ripple) => now - ripple.t < 1400);
+    svg.style.transform = `rotate(${turn}deg)`;
+    if (hover > 0.002 || ripples.length) {
+      const sigma = reach * 0.14;
+      draw((r, deg) => {
+        const u = (r - at.r) / sigma, side = gap(deg, at.a - turn);
+        let bend = hover * reach * 0.13 * u * Math.exp(-(u * u) / 2 - (side * side) / 900);
+        for (const ripple of ripples) {
+          const age = (now - ripple.t) / 1400, front = r - age * 1.6 * reach, near = gap(deg, ripple.a);
+          bend += 9 * (1 - age) * Math.exp(-(front * front) / 300) * (0.35 + 0.65 * Math.exp(-(near * near) / 2500));
+        }
+        return bend;
+      });
+      bent = true;
+    } else if (bent) {
+      draw(() => 0);
+      bent = false;
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll(".bezel").forEach((bezel) => {
+  bezel.addEventListener("pointermove", (e) => {
+    const box = bezel.getBoundingClientRect();
+    bezel.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    bezel.style.setProperty("--my", `${e.clientY - box.top}px`);
+  });
+  bezel.addEventListener("pointerleave", () => ["--mx", "--my"].forEach((name) => bezel.style.removeProperty(name)));
+});
 
 const form = document.querySelector("form");
 form.addEventListener("submit", (event) => {
