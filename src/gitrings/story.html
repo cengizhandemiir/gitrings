@@ -904,7 +904,7 @@ const Sound = (() => {
   const top = Math.max(1, ...weeks);
   const melody = weeks.map((w) => (w ? SCALE[Math.min(SCALE.length - 1, Math.floor(Math.sqrt(w / top) * SCALE.length))] : null));
   let ctx, master, bus, pads, echo, noise, timer;
-  let step = 0, next = 0, level = 0, playing = false, mood = null;
+  let step = 0, next = 0, level = 0, playing = false, mood = null, live = [];
   const len = () => 30 / MOODS[mood || "Forest"];
 
   function build() {
@@ -950,6 +950,7 @@ const Sound = (() => {
   function voice(type, freq, t, peak, attack, hold, release, out, detune = 0) {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
+    const cut = ctx.createGain();
     o.type = type;
     o.frequency.value = freq;
     o.detune.value = detune;
@@ -957,10 +958,11 @@ const Sound = (() => {
     g.gain.exponentialRampToValueAtTime(peak, t + attack);
     if (hold) g.gain.setValueAtTime(peak, t + attack + hold);
     g.gain.exponentialRampToValueAtTime(0.0001, t + attack + hold + release);
-    o.connect(g).connect(out);
+    o.connect(g).connect(cut).connect(out);
     o.start(t);
     o.stop(t + attack + hold + release + 0.05);
-    return g;
+    live.push([cut, t + attack + hold + release]);
+    return cut;
   }
   function knock(t, v) {
     const src = ctx.createBufferSource();
@@ -1044,6 +1046,7 @@ const Sound = (() => {
     }
   }
   function tick() {
+    live = live.filter(([, end]) => end > ctx.currentTime);
     while (next < ctx.currentTime + 0.15) {
       play(step, next + (mood === "Lofi" && step % 2 ? len() * 0.22 : 0));
       step += 1;
@@ -1072,6 +1075,8 @@ const Sound = (() => {
     get mood() { return mood; },
     set(m) {
       mood = m;
+      if (ctx) live.splice(0).forEach(([cut]) => cut.gain.setTargetAtTime(0, ctx.currentTime, 0.05));
+      step = Math.ceil(step / 16) * 16;
       if (!m) stop();
       else if (echo) echo.delayTime.setTargetAtTime(len() * 3, ctx.currentTime, 0.1);
     },
