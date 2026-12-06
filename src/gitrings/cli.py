@@ -4,7 +4,7 @@ import subprocess
 from datetime import date
 from pathlib import Path
 
-from gitrings import story, svg
+from gitrings import gitlab, story, svg
 from gitrings.github import checkup, fetch
 
 
@@ -18,6 +18,7 @@ def main() -> None:
     parser.add_argument("--story", type=Path, help="also write the animated year story")
     parser.add_argument("--vs", metavar="LOGIN", help="also draw your rings next to LOGIN's")
     parser.add_argument("--forest", nargs="+", metavar="LOGIN", help="also draw your team's forest")
+    parser.add_argument("--gitlab", metavar="USER", help="also count USER's GitLab events")
     parser.add_argument("--doctor", action="store_true", help="check token, SSO and git email")
     args = parser.parse_args()
     if not (args.login or args.doctor):
@@ -35,6 +36,9 @@ def main() -> None:
             print("ok " if ok else "fix", finding)
         raise SystemExit(0 if all(ok for ok, _ in findings) else 1)
     profile, rings = fetch(args.login, token, date.today())
+    if args.gitlab:
+        lab = os.environ.get("GITLAB_URL", "https://gitlab.com")
+        rings = gitlab.add(rings, args.gitlab, os.environ.get("GITLAB_TOKEN", ""), lab)
     args.out.write_text(svg.render(args.login, rings, args.theme))
     print(f"{args.out}: {len(rings)} rings")
     if args.story:

@@ -1,6 +1,8 @@
+import io
+
 import pytest
 
-from gitrings import github
+from gitrings import github, gitlab
 from gitrings.rings import Profile, Ring, boundaries, widths
 from gitrings.story import summarize
 from gitrings.svg import forest, render
@@ -51,3 +53,19 @@ def test_checkup_names_what_keeps_work_out(monkeypatch: pytest.MonkeyPatch) -> N
     findings = github.checkup("token", "me@home.dev")
     assert [ok for ok, _ in findings] == [False, False, False]
     assert "read:user" in findings[0][1] and "2 organisation" in findings[1][1]
+
+
+def test_gitlab_events_join_their_days(monkeypatch: pytest.MonkeyPatch) -> None:
+    pages = (
+        type("Page", (io.BytesIO,), {"headers": {"X-Next-Page": after}})(body)
+        for body, after in [
+            (b'[{"created_at": "2025-01-02T10:00:00Z"}]', "2"),
+            (
+                b'[{"created_at": "2025-01-02T23:00:00Z"}, {"created_at": "2023-05-01T09:00:00Z"}]',
+                "",
+            ),
+        ]
+    )
+    monkeypatch.setattr("urllib.request.urlopen", lambda _: next(pages))
+    rings = gitlab.add(RINGS[1:], "mona", "", "https://gitlab.example")
+    assert rings[0].days[:3] == (3, 5, 3) and [r.total for r in rings] == [1097, 500]
