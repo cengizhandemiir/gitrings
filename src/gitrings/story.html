@@ -1232,6 +1232,7 @@ holder.addEventListener("click", (e) => {
 });
 prevBtn.addEventListener("click", () => step(-1));
 nextBtn.addEventListener("click", () => step(1));
+[prevBtn, nextBtn, soundBtn].forEach((b) => b.addEventListener("mousedown", (e) => e.preventDefault()));
 document.addEventListener("keydown", (e) => {
   if (!sheet.hidden) { if (e.key === "Escape") closeSheet(); return; }
   if (e.key === "ArrowRight") step(1);
