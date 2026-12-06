@@ -1,12 +1,15 @@
 [project]
 name = "gitrings"
-version = "0.0.1"
+version = "0.1.0"
 description = "Your GitHub years as tree rings: counted honestly, private work included, nothing leaked."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Cengizhan Demir" }]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/cengizhandemiir/gitrings"
 
 [project.scripts]
 gitrings = "gitrings.cli:main"

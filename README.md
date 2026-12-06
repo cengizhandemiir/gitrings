@@ -19,10 +19,8 @@ Hosted "wrapped" sites add up the whole contribution calendar and call it commit
 
 ## Usage
 
-Early prototype:
-
 ```bash
-pip install -e .
+pip install gitrings
 gitrings <login> --theme dark --out rings.svg --story year.html
 ```
 
