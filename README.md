@@ -61,7 +61,7 @@ jobs:
           token: ${{ secrets.GITRINGS_TOKEN }}
 ```
 
-Every day it draws `gitrings.svg` and `gitrings-dark.svg` and force-pushes them as the only commit on a `gitrings` branch, so the repository does not grow. Without a `GITRINGS_TOKEN` secret it reads with the workflow's own token, which sees public work; a classic token with `repo` and `read:user` counts private work in detail. Inputs: `login` (default: the repository owner), `token`, `branch` (default: `gitrings`). Then put the card in your README, dark or light to match the reader:
+Every day it draws `gitrings.svg` and `gitrings-dark.svg` and force-pushes them as the only commit on a `gitrings` branch, so the repository does not grow. Without a `GITRINGS_TOKEN` secret it reads with the workflow's own token, which counts what your public profile shows: private work too, as daily counts, when "Private contributions" is on in your profile settings. With that setting off, a classic token with `repo` and `read:user` as the secret still counts it. Inputs: `login` (default: the repository owner), `token`, `branch` (default: `gitrings`). Then put the card in your README, dark or light to match the reader:
 
 ```html
 <picture>

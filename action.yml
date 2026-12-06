@@ -8,7 +8,7 @@ inputs:
     description: Whose rings to draw.
     default: ${{ github.repository_owner }}
   token:
-    description: Token that reads the contributions. A classic token with repo and read:user counts private work in detail; empty uses the workflow token.
+    description: Token that reads the contributions. Empty uses the workflow token, which counts private work only when your profile shows private contributions; a classic token with repo and read:user always counts it.
     default: ""
   branch:
     description: Branch the cards are pushed to. Its history is replaced on every run.
