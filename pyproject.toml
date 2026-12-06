@@ -1,6 +1,6 @@
 [project]
 name = "gitrings"
-version = "0.2.0"
+version = "0.2.1"
 description = "Your GitHub years as tree rings: counted honestly, private work included, nothing leaked."
 readme = "README.md"
 requires-python = ">=3.12"
