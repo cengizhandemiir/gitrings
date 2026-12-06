@@ -602,7 +602,6 @@ const kinds = [
   ["New repositories", D.kinds.repositories],
   ["Private, totals only", D.kinds.restricted],
 ].filter(([, v]) => v > 0);
-const kindSum = kinds.reduce((s, [, v]) => s + v, 0);
 const tree = TREES.find(([, floor]) => D.total >= floor);
 const treeIndex = TREES.indexOf(tree);
 const best = D.weekdays.indexOf(Math.max(...D.weekdays));
@@ -849,10 +848,6 @@ const SLIDES = [
     tone: "ember", level: 3, time: 8.5, name: "made", when: () => kinds.length > 0,
     html: () => {
       const max = Math.max(...kinds.map(([, v]) => v));
-      const parts = kinds.map(([, v]) => fmt(v)).join(" + ");
-      const sum = kindSum === D.total
-        ? `${parts} = <strong>${fmt(D.total)}</strong>, your full calendar.`
-        : `${parts} = <strong>${fmt(kindSum)}</strong>. Your calendar shows ${fmt(D.total)}: GitHub counts ${fmt(D.total - kindSum)} more that its API puts in no category.`;
       const privateLine = D.kinds.restricted > 0
         ? `${fmt(D.kinds.restricted)} private contributions came through as a total only. A token with the user scope breaks them down.`
         : D.privateCommits > 0
@@ -861,7 +856,7 @@ const SLIDES = [
       return `
       <h2 class="headline rise" style="--i:0">What this ring is made of.</h2>
       <div class="layers">${kinds.map(([name, v], i) => `<div class="layer rise" style="--i:${1 + i * 0.5}"><span>${name}</span><b class="num" data-count="${v}">0</b><i style="--w:${Math.max(1, (v / max) * 100)}%;--i:${i}"></i></div>`).join("")}</div>
-      <p class="sub sum rise" style="--i:4">${sum}</p>
+      <p class="sub sum rise" style="--i:4"><strong>${fmt(D.total)}</strong> contributions in all, the same as your calendar.</p>
       ${privateLine ? `<p class="private rise" style="--i:5"><i class="ph-light ph-lock-simple"></i><span>${privateLine}</span></p>` : ""}`;
     },
   },
