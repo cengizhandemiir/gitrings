@@ -852,7 +852,7 @@ const SLIDES = [
       const parts = kinds.map(([, v]) => fmt(v)).join(" + ");
       const sum = kindSum === D.total
         ? `${parts} = <strong>${fmt(D.total)}</strong>, your full calendar.`
-        : `${parts} = <strong>${fmt(kindSum)}</strong> of the ${fmt(D.total)} on your calendar.`;
+        : `${parts} = <strong>${fmt(kindSum)}</strong>. Your calendar shows ${fmt(D.total)}: GitHub counts ${fmt(D.total - kindSum)} more that its API puts in no category.`;
       const privateLine = D.kinds.restricted > 0
         ? `${fmt(D.kinds.restricted)} private contributions came through as a total only. A token with the user scope breaks them down.`
         : D.privateCommits > 0
