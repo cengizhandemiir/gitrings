@@ -305,7 +305,7 @@ svg.chart { display: block; overflow: visible; }
 .week .col small { font: 500 3cqw var(--mono); }
 .week .col em { font: 600 3.8cqw var(--display); font-style: normal; opacity: 0; }
 .week .col.best em { opacity: 1; }
-.is-on .week .col b { animation: bar 1.2s var(--spring) forwards; animation-delay: calc(0.6s + var(--lag, 0s) + var(--i) * 0.08s); }
+.is-on .week .col b { animation: bar 1.2s var(--spring) forwards; animation-delay: calc(var(--lag, 0s) + var(--i) * 0.08s); }
 @keyframes bar { to { transform: scaleY(1); } }
 
 .layers { display: grid; gap: 4.2cqw; margin-top: 7cqw; }
