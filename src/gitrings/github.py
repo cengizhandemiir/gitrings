@@ -1,6 +1,7 @@
 import json
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from email.message import Message
 from itertools import batched
@@ -85,10 +86,11 @@ def fetch(login: str, token: str, today: date) -> tuple[Profile, list[Ring]]:
         min(today, date(year, 12, 31)) for year in range(int(user["createdAt"][:4]), today.year + 1)
     ]
     calendars: dict[str, Any] = {}
-    for chunk in batched(ends, 3):
-        fields = "".join(CALENDAR.format(end=end) for end in chunk)
-        query = f"query($login: String!) {{ user(login: $login) {{ {fields} }} }}"
-        calendars |= _query(token, query, {"login": login})["user"]
+    fields = ("".join(CALENDAR.format(end=end) for end in chunk) for chunk in batched(ends, 3))
+    queries = (f"query($login: String!) {{ user(login: $login) {{ {f} }} }}" for f in fields)
+    with ThreadPoolExecutor() as pool:
+        for part in pool.map(lambda query: _query(token, query, {"login": login}), queries):
+            calendars |= part["user"]
     rings = []
     for end in ends:
         weeks = calendars[f"y{end.year}"]["contributionCalendar"]["weeks"]
