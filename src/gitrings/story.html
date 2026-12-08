@@ -248,7 +248,7 @@ svg.chart { display: block; overflow: visible; }
 .ledger b { font: 600 5.2cqw var(--display); letter-spacing: -0.02em; }
 .ledger .is-now b { color: var(--accent); }
 
-.total .backring { position: absolute; width: 220cqw; left: -60cqw; top: calc(100cqh - 92cqw); opacity: 0.55; pointer-events: none; }
+.total .backring { position: absolute; width: 220cqw; left: -60cqw; top: calc(100cqh - 92cqw); opacity: 0.55; pointer-events: none; rotate: 180deg; }
 .total .count { font-size: 33cqw; margin: 2cqw 0 1cqw -1cqw; }
 .total .unit { font: 600 9cqw var(--display); letter-spacing: -0.02em; }
 
@@ -1262,7 +1262,7 @@ document.addEventListener("visibilitychange", () => {
   document.hidden ? Sound.pause() : Sound.resume();
 });
 
-const studio = { style: "trunk", palette: 0 };
+const studio = { style: "bento", palette: 0 };
 const finale = els[SLIDES.findIndex((s) => s.name === "finale")];
 const stage = finale.querySelector(".card-stage");
 const sheet = story.querySelector(".sheet");
