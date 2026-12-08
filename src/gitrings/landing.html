@@ -50,6 +50,8 @@ body::after {
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.aura { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.js body::before { content: none; }
 a { color: inherit; text-decoration: none; }
 :not(input):focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -308,6 +310,7 @@ figcaption i { margin-left: auto; padding: 0.3rem 0.7rem; border-radius: 999px; 
 </style>
 </head>
 <body>
+<canvas class="aura" aria-hidden="true"></canvas>
 <nav aria-label="Main">
   <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7.5"/></g><circle cx="16" cy="16" r="2.8" fill="#FFB23E"/></svg>gitrings</a>
   <a class="wide" href="#ways">Three ways in</a>
@@ -957,6 +960,44 @@ setInterval(() => near && !document.hidden && pull(), 20000);
 
 const rail = document.querySelector(".rail");
 document.querySelectorAll("[data-step]").forEach((button) => button.addEventListener("click", () => rail.scrollBy({ left: +button.dataset.step * rail.clientWidth * 0.7, behavior: still.matches ? "auto" : "smooth" })));
+
+const aura = document.querySelector(".aura"), brush = aura.getContext("2d");
+const GLOWS = [
+  [29, 74, 52, 0.62, 0.78, 0.3, 0.48, 0.16, 0.13, 0.13, 0.1, -1],
+  [255, 178, 62, 0.2, 0.12, 0.86, 0.34, 0.15, 0.12, 0.11, 0.15, 1.4],
+  [22, 58, 40, 0.5, 0.3, 0.55, 0.42, 0.2, 0.15, 0.07, 0.09, -0.5],
+  [60, 128, 88, 0.24, 0.55, 0.1, 0.24, 0.28, 0.12, 0.17, 0.12, -1.6],
+  [255, 178, 62, 0.13, 0.9, 0.78, 0.22, 0.14, 0.18, 0.09, 0.13, 1],
+];
+let aim = [0, 0], lean = [0, 0], then = 0;
+const glow = (now) => {
+  const W = aura.width, H = aura.height, t = now / 420, k = 1 - Math.exp(-Math.min(64, now - (then || now)) / 1400), dip = Math.sin((scrollY / innerHeight) * 0.8);
+  then = now;
+  lean = lean.map((v, i) => v + (aim[i] - v) * k);
+  brush.setTransform(1, 0, 0, 1, 0, 0);
+  brush.clearRect(0, 0, W, H);
+  brush.globalCompositeOperation = "lighter";
+  GLOWS.forEach(([r, g, b, a, fx, fy, size, ax, ay, wx, wy, depth], i) => {
+    const p = i * 1.7, R = size * Math.max(W, H), fade = a * (0.75 + 0.25 * Math.sin(0.8 * wx * t + 2 * p));
+    brush.setTransform(1, 0, 0, 1, (fx + ax * Math.sin(wx * t + p) + 0.05 * depth * lean[0]) * W, (fy + ay * Math.sin(wy * t + 1.3 * p) + depth * (0.05 * lean[1] - 0.05 * dip)) * H);
+    brush.rotate(0.7 * Math.sin(0.5 * wy * t + p));
+    brush.scale(1 + 0.25 * Math.sin(0.7 * wx * t + p), 1 - 0.2 * Math.sin(0.9 * wy * t + p));
+    const fill = brush.createRadialGradient(0, 0, 0, 0, 0, R);
+    [[0, 1], [0.35, 0.55], [0.7, 0.14], [1, 0]].forEach(([at, f]) => fill.addColorStop(at, `rgba(${r}, ${g}, ${b}, ${fade * f})`));
+    brush.fillStyle = fill;
+    brush.fillRect(-R, -R, 2 * R, 2 * R);
+  });
+  if (!still.matches) requestAnimationFrame(glow);
+};
+const fit = () => {
+  aura.width = Math.ceil(innerWidth / 8);
+  aura.height = Math.ceil(innerHeight / 8);
+  if (still.matches) glow(0);
+};
+addEventListener("resize", fit);
+addEventListener("pointermove", (e) => (aim = [(e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1]), { passive: true });
+fit();
+requestAnimationFrame(glow);
 }
 </script>
 </body>
