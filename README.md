@@ -2,7 +2,7 @@
 
 Your GitHub years as tree rings: counted honestly, private work included, nothing leaked.
 
-Try it in the browser at [gitrings.vercel.app](https://gitrings.vercel.app): type a login and get that year as a story. The site shows what the public profile shows; Sign in with GitHub adds your own private work by repository and language, read once with your token, which is then revoked and never stored. Add `?year=2025` for an earlier year (in January the site shows the year that just ended) or `?vs=<login>` to draw two histories on one scale. The site counts page views (page, referrer, country, browser) without cookies or IP addresses; its live globe shows the city where each story was opened, never who opened it or whose story it was. The CLI and the Action below read with your own token.
+Try it in the browser at [gitrings.com](https://gitrings.com): type a login and get that year as a story. The site shows what the public profile shows; Sign in with GitHub adds your own private work by repository and language, read once with your token, which is then revoked and never stored. Add `?year=2025` for an earlier year (in January the site shows the year that just ended) or `?vs=<login>` to draw two histories on one scale. The site counts page views (page, referrer, country, browser) without cookies or IP addresses; its live globe shows the city where each story was opened, never who opened it or whose story it was. The CLI and the Action below read with your own token.
 
 ## How to read the rings
 
