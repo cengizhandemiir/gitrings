@@ -211,6 +211,27 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
 .versus { padding: 0 0.9rem; font: 500 0.85rem var(--mono); color: var(--resin); }
 .links a:hover { color: var(--bone); }
 
+.shots { padding-block: 2rem 6rem; }
+.shots header { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.arrows { display: flex; gap: 0.6rem; }
+.arrows button { margin: 0; padding: 0; width: 3rem; height: 3rem; justify-content: center; background: rgb(232 236 225 / 0.05); color: var(--bone); box-shadow: inset 0 0 0 1px var(--hair); transition: background 0.5s var(--glide), transform 0.5s var(--spring); }
+.arrows button:hover { background: rgb(232 236 225 / 0.1); }
+.arrows i { font-size: 1.1rem; }
+.rail { --bleed: max(1.5rem, 50vw - 620px); margin: 3rem calc(-1 * var(--bleed)) 0; display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bleed); scrollbar-width: none; padding: 0.5rem var(--bleed) 1rem; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.rail::-webkit-scrollbar { display: none; }
+.shot { position: relative; flex: none; scroll-snap-align: start; }
+.shot .bezel { border-radius: 1.75rem; transition: transform 0.9s var(--spring); }
+.shot:hover .bezel { transform: translateY(-6px); }
+.frame { height: 30rem; aspect-ratio: 9 / 16; overflow: hidden; border-radius: calc(1.75rem - 6px); background: var(--night); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); }
+.landscape .frame { aspect-ratio: 16 / 9; }
+.frame iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+figcaption { width: 0; min-width: 100%; margin-top: 1rem; padding-inline: 0.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; font-size: 0.9rem; }
+figcaption img { width: 2rem; height: 2rem; border-radius: 50%; background: var(--moss); }
+figcaption b { display: block; font-weight: 600; }
+figcaption small { display: block; color: rgb(232 236 225 / 0.55); }
+figcaption i { margin-left: auto; padding: 0.3rem 0.7rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hair); font: 500 0.66rem var(--mono); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(232 236 225 / 0.6); white-space: nowrap; }
+.shot a::after { content: ""; position: absolute; inset: 0; border-radius: 1.75rem; }
+
 .pulse { padding-block: 4rem 5rem; }
 .split { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .tabs { align-self: flex-start; display: inline-flex; gap: 0.2rem; padding: 0.3rem; border-radius: 999px; background: rgb(232 236 225 / 0.04); box-shadow: inset 0 0 0 1px var(--hair); }
@@ -262,6 +283,9 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
   .duel .core { flex-wrap: wrap; }
   .duel button { flex-basis: 100%; justify-content: space-between; }
   ol li.on b { display: none; }
+  .shots header { flex-direction: column; align-items: flex-start; }
+  .frame { height: 26rem; }
+  .rail { --bleed: 1rem; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .globe { order: -1; }
   .tabs button { padding-inline: 0.7rem; }
@@ -369,6 +393,34 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
           </div>
         </form>
       </div>
+    </div>
+  </section>
+  <section class="shots" id="cards">
+    <header>
+      <div>
+        <span class="eyebrow reveal">Share it</span>
+        <h2 class="reveal" style="--d: 0.1s">One year, a card to post.</h2>
+        <p class="lede reveal" style="--d: 0.15s">Every story ends on a card you can save, copy or share, in four layouts and five palettes. These are drawn live from each profile.</p>
+      </div>
+      <div class="arrows reveal" style="--d: 0.2s"><button type="button" data-step="-1" aria-label="Earlier cards"><i class="ph-light ph-arrow-left"></i></button><button type="button" data-step="1" aria-label="More cards"><i class="ph-light ph-arrow-right"></i></button></div>
+    </header>
+    <div class="rail reveal" style="--d: 0.25s">
+      <figure class="shot">
+        <div class="bezel"><div class="frame"><iframe src="/torvalds?card=trunk&amp;palette=0" loading="lazy" title="@torvalds's year as a Trunk card" tabindex="-1"></iframe></div></div>
+        <figcaption><img src="https://github.com/torvalds.png?size=64" alt="" width="32" height="32"><span><a href="/torvalds"><b>@torvalds</b></a><small>Linux &amp; Git</small></span><i>Trunk · Night</i></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="bezel"><div class="frame"><iframe src="/yyx990803?card=bento&amp;palette=2" loading="lazy" title="@yyx990803's year as a Bento card" tabindex="-1"></iframe></div></div>
+        <figcaption><img src="https://github.com/yyx990803.png?size=64" alt="" width="32" height="32"><span><a href="/yyx990803"><b>@yyx990803</b></a><small>Vue &amp; Vite</small></span><i>Bento · Resin</i></figcaption>
+      </figure>
+      <figure class="shot landscape">
+        <div class="bezel"><div class="frame"><iframe src="/karpathy?card=wide&amp;palette=1" loading="lazy" title="@karpathy's year as a Wide card" tabindex="-1"></iframe></div></div>
+        <figcaption><img src="https://github.com/karpathy.png?size=64" alt="" width="32" height="32"><span><a href="/karpathy"><b>@karpathy</b></a><small>nanoGPT &amp; micrograd</small></span><i>Wide · Moss</i></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="bezel"><div class="frame"><iframe src="/sindresorhus?card=headline&amp;palette=3" loading="lazy" title="@sindresorhus's year as a Headline card" tabindex="-1"></iframe></div></div>
+        <figcaption><img src="https://github.com/sindresorhus.png?size=64" alt="" width="32" height="32"><span><a href="/sindresorhus"><b>@sindresorhus</b></a><small>1,000+ npm packages</small></span><i>Headline · Ember</i></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -885,6 +937,9 @@ render();
 tell();
 pull();
 setInterval(() => near && !document.hidden && pull(), 20000);
+
+const rail = document.querySelector(".rail");
+document.querySelectorAll("[data-step]").forEach((button) => button.addEventListener("click", () => rail.scrollBy({ left: +button.dataset.step * rail.clientWidth * 0.7, behavior: still.matches ? "auto" : "smooth" })));
 }
 </script>
 </body>

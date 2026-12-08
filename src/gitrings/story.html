@@ -1331,7 +1331,11 @@ sheet.addEventListener("click", async (e) => {
 });
 
 const deep = SLIDES.findIndex((s) => `#${s.name}` === location.hash);
-if (deep > 0) {
+if (only.has("card")) {
+  const paint = () => { document.body.innerHTML = `<style>html, body { background: none; } svg { display: block; width: 100%; height: auto; }</style>${card(only.get("card"), +only.get("palette"))}`; };
+  paint();
+  document.fonts.ready.then(paint);
+} else if (deep > 0) {
   begun = true;
   go(deep);
 } else {
