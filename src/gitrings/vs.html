@@ -27,5 +27,6 @@ a:hover, a:focus-visible { color: #FFB23E; }
   <a href="/__B__">@__B__'s story ↗</a>
   <a href="/#vs">Compare two others</a>
 </nav>
+<script>navigator.sendBeacon("/api/hit", JSON.stringify({ $current_url: location.href, $pathname: location.pathname, $referrer: document.referrer, pair: "__A__ vs __B__" }));</script>
 </body>
 </html>

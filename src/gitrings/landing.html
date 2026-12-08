@@ -211,6 +211,38 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
 .versus { padding: 0 0.9rem; font: 500 0.85rem var(--mono); color: var(--resin); }
 .links a:hover { color: var(--bone); }
 
+.pulse { padding-block: 4rem 5rem; }
+.split { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.tabs { align-self: flex-start; display: inline-flex; gap: 0.2rem; padding: 0.3rem; border-radius: 999px; background: rgb(232 236 225 / 0.04); box-shadow: inset 0 0 0 1px var(--hair); }
+.tabs button { margin: 0; padding: 0.5rem 0.95rem; gap: 0.5rem; white-space: nowrap; background: transparent; color: rgb(232 236 225 / 0.6); font: 500 0.85rem var(--body); transition: background-color 0.5s var(--glide), color 0.5s var(--glide), transform 0.5s var(--spring); }
+.tabs button[aria-selected="true"] { background: var(--bone); color: var(--night); }
+.beat { width: 6px; height: 6px; border-radius: 50%; background: var(--resin); box-shadow: 0 0 0 0 rgb(255 178 62 / 0.6); animation: beat 2s var(--out) infinite; }
+@keyframes beat { to { box-shadow: 0 0 0 7px rgb(255 178 62 / 0); } }
+.card .tally { max-width: none; font: 600 clamp(3rem, 5.4vw, 4.6rem)/1 var(--display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: var(--bone); }
+.span { margin-top: 0.5rem; }
+.facets { display: grid; gap: 1.1rem; padding-top: 1.4rem; box-shadow: 0 -1px 0 var(--hair); }
+.facets span.label { display: block; margin-bottom: 0.55rem; font: 500 0.66rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(232 236 225 / 0.42); }
+.card .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; color: var(--bone); }
+.chips span { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem; border-radius: 0.75rem; background: rgb(232 236 225 / 0.05); box-shadow: inset 0 0 0 1px var(--hair); font-size: 0.88rem; }
+.chips em { font: 400 0.8rem var(--mono); font-style: normal; color: rgb(232 236 225 / 0.5); }
+.chips .more { color: var(--resin); }
+.chips .none { color: rgb(232 236 225 / 0.42); }
+.feed { margin-top: 1rem; display: grid; gap: 0.5rem; list-style: none; }
+.feed li { display: flex; align-items: center; gap: 0.85rem; padding: 0.8rem 1.1rem; border-radius: 1.2rem; background: rgb(232 236 225 / 0.03); box-shadow: inset 0 0 0 1px var(--hair); font-size: 0.92rem; }
+.feed li:nth-child(2) { opacity: 0.7; }
+.feed li:nth-child(3) { opacity: 0.45; }
+.feed .flag { font-size: 1.35rem; line-height: 1; }
+.feed small { display: block; font-size: 0.8rem; color: rgb(232 236 225 / 0.45); }
+.feed .fresh { animation: rise 1s var(--glide) both; }
+.feed li.invite { opacity: 1; background: rgb(255 178 62 / 0.035); box-shadow: inset 0 0 0 1px rgb(255 178 62 / 0.16); color: rgb(232 236 225 / 0.75); }
+.invite .flag { color: var(--resin); }
+.invite a { color: var(--resin); }
+#login { scroll-margin-top: 40vh; }
+.globe { position: relative; width: 100%; max-width: 640px; margin-inline: auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.globe:active { cursor: grabbing; }
+.globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.globe p { margin-top: 0.5rem; text-align: center; font: 500 0.66rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(232 236 225 / 0.4); }
+
 .rise { animation: rise 1.2s var(--glide) both; animation-delay: var(--d, 0s); }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); filter: blur(10px); } }
 .js .reveal { opacity: 0; transform: translateY(56px); filter: blur(8px); transition: opacity 1s var(--out), transform 1.2s var(--glide), filter 1s var(--out); transition-delay: var(--d, 0s); }
@@ -230,6 +262,9 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
   .duel .core { flex-wrap: wrap; }
   .duel button { flex-basis: 100%; justify-content: space-between; }
   ol li.on b { display: none; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .globe { order: -1; }
+  .tabs button { padding-inline: 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -243,12 +278,13 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
 <nav aria-label="Main">
   <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7.5"/></g><circle cx="16" cy="16" r="2.8" fill="#FFB23E"/></svg>gitrings</a>
   <a class="wide" href="#ways">Three ways in</a>
+  <a class="wide" href="#live">Live</a>
   <a href="https://github.com/cengizhandemiir/gitrings">GitHub <i class="ph-light ph-arrow-up-right"></i></a>
 </nav>
 <main>
   <section class="hero">
     <div>
-      <span class="eyebrow rise" style="--d: 0.05s">Year in review · open source</span>
+      <span class="eyebrow rise" style="--d: 0.05s"><span class="count">__COUNT__</span> · open source</span>
       <h1 class="rise" style="--d: 0.15s">Every GitHub year, grown into <em>a ring.</em></h1>
       <p class="lede rise" style="--d: 0.3s">Type a login. gitrings reads each year since the account opened, draws one ring per year and tells this year's story in slides you can share.</p>
       <form class="rise" style="--d: 0.45s" action="/" autocomplete="off">
@@ -335,10 +371,38 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
       </div>
     </div>
   </section>
+
+  <section class="pulse" id="live">
+    <span class="eyebrow reveal">Live</span>
+    <h2 class="reveal" style="--d: 0.1s">Rings growing right now.</h2>
+    <p class="lede reveal" style="--d: 0.15s">Every glow is a city where a story was opened, and a ring ripples out the moment it happens. The place is kept, never the person.</p>
+    <div class="split">
+      <div class="reveal" style="--d: 0.2s">
+        <div class="bezel panel">
+          <div class="card">
+            <div class="tabs" role="tablist" aria-label="Time range">
+              <button type="button" role="tab" aria-selected="false" data-range="0"><span class="beat"></span>Live</button>
+              <button type="button" role="tab" aria-selected="true" data-range="1">Today</button>
+              <button type="button" role="tab" aria-selected="false" data-range="7">7 days</button>
+              <button type="button" role="tab" aria-selected="false" data-range="30">30 days</button>
+            </div>
+            <div><p class="tally">0</p><p class="span">stories grown today</p></div>
+            <div class="facets">
+              <div><span class="label">Where</span><p class="chips" data-facet="country"></p></div>
+              <div><span class="label">Arrived via</span><p class="chips" data-facet="from"></p></div>
+              <div><span class="label">Screens</span><p class="chips" data-facet="device"></p></div>
+            </div>
+          </div>
+        </div>
+        <ul class="feed" aria-live="polite"></ul>
+      </div>
+      <div class="globe reveal" style="--d: 0.3s"><canvas role="img" aria-label="A globe marking every city where a story was opened"></canvas><p>Drag to spin · one glow per city</p></div>
+    </div>
+  </section>
 </main>
 <footer>
   <span class="mark">gitrings</span>
-  <span>Public profile data, or your own after you sign in. Nothing is stored.</span>
+  <span>Public profile data, or your own after you sign in. Visits are counted; tokens and private work are never kept.</span>
   <p class="links">
     <a href="https://github.com/cengizhandemiir/gitrings">GitHub</a>
     <a href="https://pypi.org/project/gitrings/">PyPI</a>
@@ -637,6 +701,191 @@ const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
   if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
 }), { threshold: 0.15 });
 document.querySelectorAll(".reveal").forEach((el) => seen.observe(el));
+navigator.sendBeacon("/api/hit", JSON.stringify({ $current_url: location.href, $pathname: location.pathname, $referrer: document.referrer }));
+{
+const LAND = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAACOAQAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAADAAQAAAAAAAAAAAAAAAMAAAAAAAADABwAAAAAAAAAAAAAAAAAMAAAAAAAA8AEAAAAAAAAAAAAAAIAAEAAAAAAAAOABAAAAAAAAAAAAAAAADAADAAAAAAAA+AEAAAAAAAAAAAAAAAAAAAQAAAAAAADgHwAAAAAAAAAAAAAAAKAAwAAAAAAAAAD8BwAAAAAAAAAAAAAAAPABAAAAAAAAAADwDwAAAAAAAAAAAAAAAMAfAAIAAAAAAAAA/gcAAAAAeAAAAAAAAD7QHwAAAAAAAAAAAPwfAAAAAOAHAAAAAADww/8BAAAAAAAAAADA/wMAAAAA/gAAAAAAAP7/fwAAAAAAAAAAAOD/AwAAAAD/AQAAAAAA/v//AAAAAAAAAAAAgP8PAAAAAPwPAAAAAADw//8HAAAAAAAAAAAA8P8BAAAAgP8DAAAAAAD8//8DAAAAAAAAAAAA8P8DAAAAAP8PDAAAAADw//8HAAAAAAAAAAAAgP9/AAAAAPj/4AAAAAAA//9/AAAAAAAAAAAAAOD/fwAAAAD+PzgAAAAAAP//H4AAAAAAAAAAAADg/38AAAAA/j9wAAAAAAD4/x8AAAAAAAAAAAAAwP//AQAAAPz/wQMAAAAAgP9/AAAAAAAAAAAAAAD+/z8AAADA/384AAAAAADwfwcAAAAAAAAAAAAA4P//DwAAAPD/PwwAAAAAAPCPAwAAAAAAAAAAAAD4//8HAAAA8P9/EAAAAAAAQA8DAAAAAAAAAAAAAPD//x8AAACA//8AAAAAAAAAeAQAAAAAAAAAAAAAwP///wAAAAD+/wcAAAAAAAAAIAAAAAAAAAAAAAAA/v//HwAAAOD/fwAAAAAAAEgAQAAAAAAAAAAAAADA////BwAAAPj/DwAAAAAAMADgCQgAAAAAAAAAAAD4////AQAAAP//AwAAAADAAgDwgQAAAAAAAAAAAAD+//9/AAAAwP//AAAAAAAQAAB8AAAAAAAAAAAAAAD///8PAAAA4P//AAAAAAAOQMAfAAAAAAAAAAAAAID//38AAAAA+P//AAAAAADHN0ADAAAAAAAAAAAAAID//z8AAAAA+P//AQAAAADDByQAAAAAAAAAAAAAAAD//w8AAAAA+P//AwAAAIDD7wQAAAAAAAAAAAAAAAD+/wcAAAAA+P//DwAAAMCCDwAAAAAAAAAAAAAAAAD+/wcAAAAA+P//DwAAAKABBwAAAAAAAAAAAAAAAAD//wEAAOCH////DwAAAMgABwAAAAAAAAAAAAAAAID/DwAAAPz/////BwCAABCAMAAAAAAAAAAAAAAAAPT/AQAAgP//////AQAoAAIADgAAAAAAAAAAAAAAYLAfAAAA8P////9/AAADQAhIAAAAAAAAAAAAAAAABhwAAACA/////z8GADgA5IAKAAAAAAAAAAAAAAA4AAAAAAD+/////wEA4ADQBxAAAAAAAAAAAAAAAPwAAAAAAPz/////HgDAAeAPEAAAAAAAAAAAAACAfgAAAAAA+P///39+AOAB8AcMAAAAAAAAAAAAAPgHAAAAAAD+////z38A/AD/AAEAAAAAAAAAAADAxwAMAAAA4P///3/+B+Af+BMAAAAAAAAAAAAAgB8GBgAAAID/////+T+A//gPAAAAAAAAAAAAAAAfAAMAAACA//////w/4P/9fwAAAAAAAAAAAADABwAAAAAAwP///5//D/z//38CAAAAAAAAAACA/AAAAAAAAPz////8E/D///8XAAAAAAAAAAAA/QEIAAAAAPj////+wf////8HAAAAAAAAAABA/wADAAAAAP7//98///////8AAAAAAAAAAAD8jwgAAAAAwP///3/+/////wMAAAAAAAAAAPz/DwAAAADg/9//////////AAAAAAAAAADA//8DAAAAAPz/GPj//////w8CAAAAAAAAgP//HwAAAADgfwDg//////8PGgAAAAAAAOD//z8AAAAA0B8Q+P//////kAcAAAAAAAD///8BAAAAwHgA9///////MwwAAAAAAID///8AAAAAfADs//n///8fAwEAAAAAAPz//wcAAADgAZD/5////38FAgAAAAAA/P//DwAAAPDBPPf5/////0EAAAAAAOD//38AAADAx/nA8f/////DAAAAAADg//9/AQAAgL8/OP//////EQAAAAAA////PwAAAP5/+vz/////AQAAAADA////YQAA4P////////8fAAAAAAD///9nAADg/////////z8AAAAA8P//PwUAAPj///////+/AAAAAOD///4DAID7////////HwQAAAD///c/AADP////////DwwABID///sHAEAB//////8/wABAAP7/4QcAgFD+/////w84ADDw/wc+AAAE4/////8/MAAc/P+BCwAA+Pz/////JwHw/f8HBwgAeP//////7wH+/38QYADA+f//////B/z/vzAcCHD//////38DAADi4fNHBAAAAABwAAAwBv8fEBAAAAAMABbmwP+BAgAAAMCnLow/AAf6//8oAJoPh/+//H8PAGAz+AEA6X8AAAiAPwAIHgAAEMEPAIJDAADoHwAAAADgfwgAAAD4hwABAPwDAACAAAAAAAAAAAAA";
+const RAD = Math.PI / 180, TAU = Math.PI * 2;
+const land = [];
+const bits = Uint8Array.from(atob(LAND), (c) => c.charCodeAt(0));
+for (let i = 0, k = 0; i < 120; i++) {
+  const lat = (-90 + ((i + 0.5) * 180) / 120) * RAD, n = Math.max(1, Math.floor((360 * Math.cos(lat)) / 1.5 + 0.5));
+  for (let j = 0; j < n; j++, k++) if ((bits[k >> 3] >> (k & 7)) & 1) land.push(Math.sin(lat), Math.cos(lat), (-180 + ((j + 0.5) * 360) / n) * RAD);
+}
+const sphere = document.querySelector(".globe"), canvas = sphere.querySelector("canvas"), pen = canvas.getContext("2d");
+let spin = 0.45, tilt = 0.36, swing = -0.00011, grab = null, running = false, near = false, before = 0, events = [], newest = 0, cities = [], peak = 1;
+const paint = (now) => {
+  const W = canvas.width, c = W / 2, R = W * 0.45, px = W / canvas.clientWidth, st = Math.sin(tilt), ct = Math.cos(tilt);
+  pen.clearRect(0, 0, W, W);
+  const halo = pen.createRadialGradient(c, c, R * 0.92, c, c, R * 1.12);
+  halo.addColorStop(0, "rgba(29, 74, 52, 0.5)");
+  halo.addColorStop(1, "rgba(29, 74, 52, 0)");
+  pen.fillStyle = halo;
+  pen.fillRect(0, 0, W, W);
+  const body = pen.createRadialGradient(c - R * 0.4, c - R * 0.45, R * 0.05, c, c, R);
+  body.addColorStop(0, "#18301F");
+  body.addColorStop(1, "#090F0B");
+  pen.fillStyle = body;
+  pen.beginPath();
+  pen.arc(c, c, R, 0, TAU);
+  pen.fill();
+  pen.strokeStyle = "rgba(232, 236, 225, 0.12)";
+  pen.lineWidth = px;
+  pen.stroke();
+  pen.fillStyle = "#E8ECE1";
+  for (let k = 0; k < land.length; k += 3) {
+    const d = land[k + 2] - spin, cd = Math.cos(d), z = st * land[k] + ct * land[k + 1] * cd;
+    if (z < 0.03) continue;
+    const s = (0.8 + 1.2 * z) * px;
+    pen.globalAlpha = 0.08 + 0.6 * z;
+    pen.fillRect(c + land[k + 1] * Math.sin(d) * R - s / 2, c - (ct * land[k] - st * land[k + 1] * cd) * R - s / 2, s, s);
+  }
+  pen.fillStyle = pen.strokeStyle = "#FFB23E";
+  for (const [sp, cp, lon, n] of cities) {
+    const d = lon - spin, z = st * sp + ct * cp * Math.cos(d), s = Math.sqrt(n / peak), r = (1.3 + 2.4 * s) * px;
+    if (z < 0.05) continue;
+    const x = c + cp * Math.sin(d) * R, y = c - (ct * sp - st * cp * Math.cos(d)) * R;
+    pen.globalAlpha = z * (0.1 + 0.12 * s);
+    pen.beginPath();
+    pen.arc(x, y, r * 2.8, 0, TAU);
+    pen.fill();
+    pen.globalAlpha = z * (0.5 + 0.4 * s) * (0.8 + 0.2 * Math.sin(now / 900 + lon * 7));
+    pen.beginPath();
+    pen.arc(x, y, r, 0, TAU);
+    pen.fill();
+  }
+  pen.lineWidth = 1.3 * px;
+  for (const e of events) {
+    const age = (now - e.born) / 1000, p = e.lat * RAD, d = e.lon * RAD - spin, cp = Math.cos(p), z = st * Math.sin(p) + ct * cp * Math.cos(d);
+    if (age < 0 || z < 0.05) continue;
+    const x = c + cp * Math.sin(d) * R, y = c - (ct * Math.sin(p) - st * cp * Math.cos(d)) * R;
+    for (let r = 0; r < 3; r++) {
+      const t = (age - r * 0.45) / 2.6;
+      if (t < 0 || t > 1) continue;
+      pen.globalAlpha = (1 - t) ** 2 * z;
+      pen.beginPath();
+      pen.arc(x, y, (3 + t * 26) * px, 0, TAU);
+      pen.stroke();
+    }
+    pen.globalAlpha = z * (e.t > Date.now() / 1000 - 3600 ? 1 : 0.5);
+    pen.shadowColor = "#FFB23E";
+    pen.shadowBlur = 12 * px;
+    pen.beginPath();
+    pen.arc(x, y, 2.6 * px, 0, TAU);
+    pen.fill();
+    pen.shadowBlur = 0;
+  }
+  pen.globalAlpha = 1;
+};
+const tick = (now) => {
+  const dt = Math.min(50, now - (before || now));
+  before = now;
+  if (!grab) {
+    swing += (-0.00011 - swing) * (1 - Math.exp(-dt / 1400));
+    spin += swing * dt;
+  }
+  paint(now);
+  if (running) requestAnimationFrame(tick);
+};
+const wake = (on) => {
+  if (on && !running && !still.matches) requestAnimationFrame(tick);
+  running = on && !still.matches;
+  before = 0;
+};
+new ResizeObserver(() => {
+  canvas.width = canvas.height = Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1));
+  paint(performance.now());
+}).observe(canvas);
+new IntersectionObserver(([entry]) => wake((near = entry.isIntersecting))).observe(sphere);
+sphere.addEventListener("pointerdown", (e) => {
+  grab = { x: e.clientX, y: e.clientY, t: e.timeStamp, v: 0 };
+  sphere.setPointerCapture(e.pointerId);
+});
+sphere.addEventListener("pointermove", (e) => {
+  if (!grab) return;
+  const k = 2.8 / sphere.clientWidth, dx = (e.clientX - grab.x) * k;
+  spin -= dx;
+  tilt = Math.max(-0.3, Math.min(1.1, tilt + (e.clientY - grab.y) * k));
+  grab = { x: e.clientX, y: e.clientY, t: e.timeStamp, v: -dx / Math.max(1, e.timeStamp - grab.t) };
+  if (!running) paint(performance.now());
+});
+["pointerup", "pointercancel"].forEach((type) => sphere.addEventListener(type, () => {
+  if (grab) swing = Math.max(-0.005, Math.min(0.005, grab.v));
+  grab = null;
+}));
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const region = new Intl.DisplayNames(["en"], { type: "region" });
+const flag = (cc) => (/^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((ch) => 127397 + ch.charCodeAt(0))) : "");
+const country = (cc) => (/^[A-Z]{2}$/.test(cc) ? region.of(cc) : "");
+const SHOW = {
+  country: (v) => `${flag(v)} ${esc(country(v) || "Unknown")}`,
+  from: (v) => esc(v === "direct" ? "Direct" : v === location.hostname ? "gitrings" : v === "t.co" ? "X" : v.replace(/^www\./, "")),
+  device: (v) => (v === "phone" ? '<i class="ph-light ph-device-mobile"></i>Phone' : '<i class="ph-light ph-desktop"></i>Desktop'),
+};
+const SPAN = { 0: "stories in the last hour", 1: "stories grown today", 7: "stories in the last 7 days", 30: "stories in the last 30 days" };
+const panel = document.querySelector(".panel"), tally = panel.querySelector(".tally"), feed = document.querySelector(".feed");
+let live = { stories: 0, recent: [], days: [] }, range = "1", shown = 0;
+const add = (all, key) => (all[key] = (all[key] || 0) + 1);
+const sum = () => {
+  if (+range) return live.days.slice(0, +range).reduce((all, day) => (Object.entries(day).forEach(([k, v]) => (all[k] = (all[k] || 0) + v)), all), {});
+  const all = {};
+  live.recent.filter((e) => e.t > Date.now() / 1000 - 3600).forEach((e) => ["stories", `country:${e.country}`, `from:${e.from}`, `device:${e.device}`].forEach((k) => add(all, k)));
+  return all;
+};
+const count = (target) => {
+  const from = shown, start = performance.now();
+  shown = target;
+  const step = (now) => {
+    const t = still.matches ? 1 : Math.min(1, (now - start) / 900);
+    tally.textContent = Math.round(from + (target - from) * (t === 1 ? 1 : 1 - 2 ** (-10 * t))).toLocaleString("en-US");
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+const render = () => {
+  const all = sum();
+  count(all.stories || 0);
+  panel.querySelector(".span").textContent = SPAN[range];
+  panel.querySelectorAll("[data-facet]").forEach((box) => {
+    const key = box.dataset.facet, list = Object.entries(all).filter(([k]) => k.startsWith(`${key}:`)).map(([k, v]) => [k.slice(key.length + 1), v]).sort((a, b) => b[1] - a[1]);
+    box.innerHTML = list.length ? list.slice(0, 3).map(([v, n]) => `<span>${SHOW[key](v)}<em>${n.toLocaleString("en-US")}</em></span>`).join("") + (list.length > 3 ? `<span class="more">+${list.length - 3}</span>` : "") : '<span class="none">Quiet so far</span>';
+  });
+};
+const ago = (t) => {
+  const s = Date.now() / 1000 - t;
+  return s < 60 ? "just now" : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : `${Math.floor(s / 86400)} d ago`;
+};
+const tell = (fresh) => {
+  const rows = live.recent.slice(0, 3).map((e, i) => `<li${i || !fresh ? "" : ' class="fresh"'}><span class="flag">${flag(e.country)}</span><span>Someone${e.city || country(e.country) ? ` in ${esc(e.city || country(e.country))}` : ""} grew their rings<small>${ago(e.t)}</small></span></li>`);
+  if (rows.length < 3) rows.push(`<li class="invite"><span class="flag"><i class="ph-light ph-plant"></i></span><span>${rows.length ? "" : "Quiet right now. "}Open a story and your city lights up here.<small><a href="#login">Grow your rings ↑</a></small></span></li>`);
+  feed.innerHTML = rows.join("");
+};
+panel.querySelectorAll("[data-range]").forEach((tab) => tab.addEventListener("click", () => {
+  range = tab.dataset.range;
+  panel.querySelectorAll("[data-range]").forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+  render();
+}));
+const pull = () => fetch("/api/live").then((response) => response.json()).then((data) => {
+  const now = performance.now(), first = !newest, fresh = data.recent.filter((e) => e.t > newest && e.lat).reverse();
+  fresh.forEach((e, i) => events.push({ lat: +e.lat, lon: +e.lon, t: e.t, born: still.matches || (first && i < fresh.length - 10) ? -1e9 : now + (first ? i - fresh.length + 10 : i) * 900 }));
+  events = events.slice(-50);
+  newest = Math.max(newest, ...data.recent.map((e) => e.t));
+  live = data;
+  cities = Object.entries(data.cities || {}).map(([at, n]) => {
+    const [lat, lon] = at.split(",").map((v) => v * RAD);
+    return [Math.sin(lat), Math.cos(lat), lon, n];
+  });
+  peak = cities.reduce((most, city) => Math.max(most, city[3]), 1);
+  if (data.stories) document.querySelector(".count").textContent = `${data.stories.toLocaleString("en-US")} stories grown`;
+  render();
+  tell(!first && fresh.length);
+  if (!running) paint(now);
+}).catch(() => {});
+render();
+tell();
+pull();
+setInterval(() => near && !document.hidden && pull(), 20000);
+}
 </script>
 </body>
 </html>

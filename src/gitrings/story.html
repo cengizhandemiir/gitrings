@@ -456,6 +456,8 @@ const short = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `$
 const article = (word) => (/^[AEIOU]/.test(word) ? "an" : "a");
 const first = esc(D.name.split(" ")[0]);
 const Y = D.year;
+const only = new URLSearchParams(location.search);
+if (location.protocol.startsWith("http") && !only.has("card")) navigator.sendBeacon("/api/hit", JSON.stringify({ $current_url: location.href, $pathname: location.pathname, $referrer: document.referrer, login: D.login, year: Y }));
 const last = D.rings[D.rings.length - 1];
 const peak = D.months.indexOf(Math.max(...D.months));
 
