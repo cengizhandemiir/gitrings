@@ -264,6 +264,14 @@ figcaption i { margin-left: auto; padding: 0.3rem 0.7rem; border-radius: 999px; 
 .globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .globe p { margin-top: 0.5rem; text-align: center; font: 500 0.66rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(232 236 225 / 0.4); }
 
+.built { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem 3rem; padding-block: 2rem 4rem; }
+.built > span { font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: rgb(232 236 225 / 0.42); }
+.built a { display: flex; align-items: center; gap: 0.75rem; opacity: 0.6; transition: opacity 0.5s var(--out); }
+.built a:hover { opacity: 1; }
+.built img { width: 1.55rem; height: 1.55rem; }
+.built b { display: block; font: 600 1.15rem/1.2 var(--display); letter-spacing: -0.01em; }
+.built small { display: block; font: 400 0.74rem var(--mono); color: rgb(232 236 225 / 0.65); }
+
 .rise { animation: rise 1.2s var(--glide) both; animation-delay: var(--d, 0s); }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); filter: blur(10px); } }
 .js .reveal { opacity: 0; transform: translateY(56px); filter: blur(8px); transition: opacity 1s var(--out), transform 1.2s var(--glide), filter 1s var(--out); transition-delay: var(--d, 0s); }
@@ -289,6 +297,7 @@ figcaption i { margin-left: auto; padding: 0.3rem 0.7rem; border-radius: 999px; 
   .split { grid-template-columns: minmax(0, 1fr); }
   .globe { order: -1; }
   .tabs button { padding-inline: 0.7rem; }
+  .built { gap: 1.2rem 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -450,6 +459,14 @@ figcaption i { margin-left: auto; padding: 0.3rem 0.7rem; border-radius: 999px; 
       </div>
       <div class="globe reveal" style="--d: 0.3s"><canvas role="img" aria-label="A globe marking every city where a story was opened"></canvas><p>Drag to spin · one glow per city</p></div>
     </div>
+  </section>
+
+  <section class="built reveal" aria-label="Built on">
+    <span>Built on</span>
+    <a href="https://docs.github.com/en/graphql" rel="noopener"><img src="https://cdn.simpleicons.org/github/E8ECE1" alt="" width="25" height="25"><span><b>GitHub</b><small>reads your history</small></span></a>
+    <a href="https://vercel.com" rel="noopener"><img src="https://cdn.simpleicons.org/vercel/E8ECE1" alt="" width="25" height="25"><span><b>Vercel</b><small>serves every page</small></span></a>
+    <a href="https://posthog.com" rel="noopener"><img src="https://cdn.simpleicons.org/posthog/E8ECE1" alt="" width="25" height="25"><span><b>PostHog</b><small>counts visits, no cookies</small></span></a>
+    <a href="https://upstash.com" rel="noopener"><img src="https://cdn.simpleicons.org/upstash/E8ECE1" alt="" width="25" height="25"><span><b>Upstash</b><small>keeps the live tally</small></span></a>
   </section>
 </main>
 <footer>
