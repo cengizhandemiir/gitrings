@@ -87,7 +87,7 @@ def app(environ: dict[str, Any], start_response: Callable[..., object]) -> list[
         cache = ("Cache-Control", "public, s-maxage=15, stale-while-revalidate=60")
         start_response("200 OK", [("Content-Type", "application/json"), cache])
         return [json.dumps(live).encode()]
-    if login == "auth" and "state" not in query:
+    if login == "auth" and "state" not in query and client:
         state = secrets.token_urlsafe()
         ask = urlencode({"client_id": client, "scope": "repo read:user", "state": state})
         cookie = f"state={state}; Max-Age=600; Path=/auth; HttpOnly; Secure; SameSite=Lax"
