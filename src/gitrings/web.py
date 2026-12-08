@@ -160,7 +160,8 @@ def app(environ: dict[str, Any], start_response: Callable[..., object]) -> list[
     if not page:
         count = "Year in review"
         with suppress(KeyError, TypeError, ValueError, URLError, TimeoutError):
-            count = f"{int(_redis(['GET', 'stories'])[0]):,} stories grown"
+            grown = int(_redis(["GET", "stories"])[0])
+            count = f"{grown:,} {'story' if grown == 1 else 'stories'} grown"
         page = files("gitrings").joinpath("landing.html").read_text()
         page = page.replace("__NOTE__", note).replace("__COUNT__", count)
     start_response(status, headers)

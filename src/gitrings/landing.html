@@ -917,7 +917,7 @@ const count = (target) => {
 const render = () => {
   const all = sum();
   count(all.stories || 0);
-  panel.querySelector(".span").textContent = SPAN[range];
+  panel.querySelector(".span").textContent = all.stories === 1 ? SPAN[range].replace("stories", "story") : SPAN[range];
   panel.querySelectorAll("[data-facet]").forEach((box) => {
     const key = box.dataset.facet, list = Object.entries(all).filter(([k]) => k.startsWith(`${key}:`)).map(([k, v]) => [k.slice(key.length + 1), v]).sort((a, b) => b[1] - a[1]);
     box.innerHTML = list.length ? list.slice(0, 3).map(([v, n]) => `<span>${SHOW[key](v)}<em>${n.toLocaleString("en-US")}</em></span>`).join("") + (list.length > 3 ? `<span class="more">+${list.length - 3}</span>` : "") : '<span class="none">Quiet so far</span>';
@@ -948,7 +948,7 @@ const pull = () => fetch("/api/live").then((response) => response.json()).then((
     return [Math.sin(lat), Math.cos(lat), lon, n];
   });
   peak = cities.reduce((most, city) => Math.max(most, city[3]), 1);
-  if (data.stories) document.querySelector(".count").textContent = `${data.stories.toLocaleString("en-US")} stories grown`;
+  if (data.stories) document.querySelector(".count").textContent = `${data.stories.toLocaleString("en-US")} ${data.stories === 1 ? "story" : "stories"} grown`;
   render();
   tell(!first && fresh.length);
   if (!running) paint(now);
