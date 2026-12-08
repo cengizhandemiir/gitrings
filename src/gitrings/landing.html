@@ -149,12 +149,45 @@ pre b { color: var(--resin); font-weight: 400; }
 .card a.more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; color: var(--bone); }
 .card a.more i { transition: transform 0.5s var(--spring); }
 .card a.more:hover i { transform: translate(2px, -2px); }
-ol { list-style: none; margin-top: auto; display: grid; gap: 0.1rem; }
-ol li { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0; box-shadow: 0 1px 0 rgb(232 236 225 / 0.05); }
-ol li::before { content: ""; flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; scale: calc(0.3 + var(--i) * 0.1); box-shadow: inset 0 0 0 calc(1.6px / (0.3 + var(--i) * 0.1)) color-mix(in oklab, var(--bone) calc(30% + var(--i) * 8%), transparent); }
+ol { list-style: none; margin-top: 0.4rem; display: grid; gap: 0.1rem; }
+ol li { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0; box-shadow: 0 1px 0 rgb(232 236 225 / 0.05); transition: opacity 0.4s var(--out); }
+ol li::before { content: ""; flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; scale: calc(0.3 + var(--i) * 0.1); box-shadow: inset 0 0 0 calc(1.6px / (0.3 + var(--i) * 0.1)) color-mix(in oklab, var(--bone) calc(30% + var(--i) * 8%), transparent); transition: scale 0.6s var(--spring); }
 ol li:last-child::before { box-shadow: inset 0 0 0 2px var(--resin); }
 ol li span { flex: 1; font: 500 1.08rem var(--display); letter-spacing: -0.01em; }
 ol li b { font: 400 0.85rem var(--mono); color: rgb(232 236 225 / 0.5); }
+ol li em { font: 400 0.8rem var(--mono); font-style: normal; color: var(--resin); opacity: 0; translate: -0.6rem 0; transition: opacity 0.4s var(--out), translate 0.5s var(--out); }
+ol:has(.on) li:not(.on) { opacity: 0.4; }
+ol li.on::before { scale: calc(0.375 + var(--i) * 0.125); }
+ol li.on em { opacity: 1; translate: 0 0; }
+ol li a { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-left: -0.4rem; border-radius: 50%; color: var(--resin); opacity: 0; pointer-events: none; translate: -0.4rem 0; transition: opacity 0.4s var(--out), translate 0.5s var(--out), background 0.3s var(--out); }
+ol li.on a { opacity: 1; pointer-events: auto; translate: 0 0; }
+ol li a:hover { background: rgb(255 178 62 / 0.14); }
+.card .fact { max-width: none; text-wrap: balance; min-height: 2.8em; font-size: 0.9rem; color: rgb(232 236 225 / 0.4); transition: color 0.4s var(--out); }
+.picked + .fact { color: var(--bone); }
+@property --amp { syntax: "<angle>"; inherits: true; initial-value: 1deg; }
+.grove { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; --wood: color-mix(in oklab, var(--bone) 68%, var(--night)); }
+.grove .w { fill: var(--wood); stroke: var(--wood); stroke-width: 0.5; stroke-linejoin: round; transition: fill 0.6s var(--out), stroke 0.6s var(--out); }
+.grove .ln { fill: none; stroke: var(--wood); stroke-width: 1.6; stroke-linecap: round; transition: stroke 0.6s var(--out); }
+.grove .red { --wood: color-mix(in oklab, var(--ember) 40%, color-mix(in oklab, var(--bone) 45%, var(--night))); }
+.grove .mk { fill: none; stroke: var(--night); stroke-width: 1; stroke-linecap: round; }
+.grove .lf, .grove .fall { fill: color-mix(in oklab, var(--moss) 62%, var(--bone)); stroke: var(--night); stroke-width: 0.5; transition: fill 0.6s var(--out); }
+.grove .fall { fill: color-mix(in oklab, var(--resin) 80%, var(--night)); pointer-events: none; }
+.grove .ground { fill: none; stroke: rgb(232 236 225 / 0.2); stroke-dasharray: 1 7; }
+.grove .hit { fill: transparent; }
+.grove .tree { transform-box: fill-box; transform-origin: 50% 100%; transition: opacity 0.5s var(--out), scale 0.8s var(--spring), --amp 0.9s var(--out); }
+.in .grove .b { animation: grow 1.3s var(--spring) var(--t) both; }
+.in .grove .s { animation: grow 1.3s var(--spring) var(--t) both, sway calc(3.8s - var(--w) * 1.2s) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--k) * -0.41s - var(--w) * 0.9s) infinite alternate; }
+.grove:not(.live) .s { animation-play-state: running, paused; }
+.in .grove .lf { animation: grow 0.9s var(--spring) var(--t) both, shimmer 0.45s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--t) * -3) infinite alternate paused; }
+.grove .on .lf { animation-play-state: running; }
+@keyframes grow { from { scale: 0; } }
+@keyframes sway { from { rotate: calc(var(--amp) * var(--w) * -1); } to { rotate: calc(var(--amp) * var(--w)); } }
+@keyframes shimmer { from { rotate: -7deg; } to { rotate: 7deg; } }
+.grove.picked .tree:not(.on) { opacity: 0.28; }
+.grove .on { scale: 1.05; --amp: 3deg; }
+.grove .on, .grove .on .red { --wood: color-mix(in oklab, var(--resin) 88%, var(--night)); }
+.grove .on .lf { fill: color-mix(in oklab, var(--resin) 80%, var(--night)); }
+.grove text { font: 500 13px var(--mono); fill: var(--resin); }
 
 footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; box-shadow: 0 -1px 0 rgb(232 236 225 / 0.06); font-size: 0.9rem; color: rgb(232 236 225 / 0.5); position: relative; z-index: 1; }
 .links { display: flex; gap: 1.4rem; }
@@ -174,6 +207,8 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
   .ways { padding-block: 5rem 4rem; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .a, .b, .c { grid-column: auto; grid-row: auto; }
+  .grove text { font-size: 24px; }
+  ol li.on b { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -228,15 +263,17 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
           <small><i class="ph-light ph-globe-simple"></i>On the web</small>
           <h3>Which tree was your year?</h3>
           <p>Right here, no install. The story names the tree your contributions grew this year. It counts what the public profile shows, private work included when the profile's Private contributions setting is on. Sign in to break your own private work down by language.</p>
+          <svg class="grove" viewBox="0 0 720 200" role="img" aria-label="The eight ring sizes drawn as trees, from Seed to Sequoia"></svg>
+          <p class="fact">Pick a tree to read about it.</p>
           <ol>
-            <li style="--i: 0"><span>Seed</span><b>0</b></li>
-            <li style="--i: 1"><span>Sprout</span><b>50</b></li>
-            <li style="--i: 2"><span>Sapling</span><b>200</b></li>
-            <li style="--i: 3"><span>Birch</span><b>500</b></li>
-            <li style="--i: 4"><span>Oak</span><b>1,000</b></li>
-            <li style="--i: 5"><span>Cedar</span><b>2,000</b></li>
-            <li style="--i: 6"><span>Redwood</span><b>4,000</b></li>
-            <li style="--i: 7"><span>Sequoia</span><b>9,000</b></li>
+            <li style="--i: 0" tabindex="0" data-fact="No rings yet. A tree adds one every growing season."><span>Seed</span><em>where every tree starts</em><b>0</b><a href="https://en.wikipedia.org/wiki/Seed" target="_blank" rel="noopener" aria-label="Seed on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 1" tabindex="0" data-fact="Its first two leaves are cotyledons, seed leaves that were already packed inside the seed."><span>Sprout</span><em>about 1 a week</em><b>50</b><a href="https://en.wikipedia.org/wiki/Seedling" target="_blank" rel="noopener" aria-label="Sprout on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 2" tabindex="0" data-fact="Young trees are often staked for a year or so while their roots take hold."><span>Sapling</span><em>about 4 a week</em><b>200</b><a href="https://en.wikipedia.org/wiki/Tree" target="_blank" rel="noopener" aria-label="Sapling on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 3" tabindex="0" data-fact="The dark marks on birch bark are lenticels, pores that let the trunk breathe."><span>Birch</span><em>about 10 a week</em><b>500</b><a href="https://en.wikipedia.org/wiki/Birch" target="_blank" rel="noopener" aria-label="Birch on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 4" tabindex="0" data-fact="Some oaks are believed to be more than 1,000 years old."><span>Oak</span><em>about 3 a day</em><b>1,000</b><a href="https://en.wikipedia.org/wiki/Oak" target="_blank" rel="noopener" aria-label="Oak on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 5" tabindex="0" data-fact="A cedar of Lebanon spreads its branches in flat, level tiers as it ages."><span>Cedar</span><em>about 5 a day</em><b>2,000</b><a href="https://en.wikipedia.org/wiki/Cedrus_libani" target="_blank" rel="noopener" aria-label="Cedar on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 6" tabindex="0" data-fact="The tallest known tree is a coast redwood named Hyperion, about 116 m tall."><span>Redwood</span><em>about 11 a day</em><b>4,000</b><a href="https://en.wikipedia.org/wiki/Sequoia_sempervirens" target="_blank" rel="noopener" aria-label="Redwood on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li style="--i: 7" tabindex="0" data-fact="The oldest known giant sequoia is more than 3,200 years old."><span>Sequoia</span><em>about 25 a day</em><b>9,000</b><a href="https://en.wikipedia.org/wiki/Sequoiadendron_giganteum" target="_blank" rel="noopener" aria-label="Sequoia on Wikipedia"><i class="ph-light ph-arrow-up-right"></i></a></li>
           </ol>
         </div>
       </div>
@@ -290,6 +327,95 @@ svg.innerHTML = `<path class="bark"/>${layers.map((_, k) => `<path pathLength="1
 const paths = [...svg.querySelectorAll("path")];
 const draw = (bend) => paths.forEach((path, j) => path.setAttribute("d", shape(layers.at(j - 1).map((r, i) => r + bend(r, (i / N) * 360)))));
 draw(() => 0);
+
+const G = 196, up = -Math.PI / 2;
+const n1 = (v) => v.toFixed(1);
+const vary = (lo, hi) => lo + rand() * (hi - lo);
+const wrap = (x, y, t, level, inner) => `<g class="b${level < 3 ? " s" : ""}" style="transform-origin: ${n1(x)}px ${n1(y)}px; --t: ${t.toFixed(2)}s; --w: ${(0.4 + level * 0.35).toFixed(2)}">${inner}</g>`;
+const leaf = (x, y, a, s, fat) => {
+  const tx = x + Math.cos(a) * s, ty = y + Math.sin(a) * s, ox = -Math.sin(a) * s * fat, oy = Math.cos(a) * s * fat, mx = (x + tx) / 2, my = (y + ty) / 2;
+  return `M${n1(x)},${n1(y)}Q${n1(mx + ox)},${n1(my + oy)} ${n1(tx)},${n1(ty)}Q${n1(mx - ox)},${n1(my - oy)} ${n1(x)},${n1(y)}Z`;
+};
+const tuft = (x, y, a, n, s, spread, fat, t) => `<g class="lf" style="transform-origin: ${n1(x)}px ${n1(y)}px; --t: ${t.toFixed(2)}s"><path d="${Array.from({ length: n }, (_, i) => leaf(x, y, a + (i - (n - 1) / 2) * spread + vary(-0.15, 0.15), s * vary(0.8, 1.15), fat)).join("")}"/></g>`;
+const bough = (x, y, a, len, w, w2, bend) => {
+  const ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len, px = -Math.sin(a), py = Math.cos(a), cx = (x + ex) / 2 + px * bend, cy = (y + ey) / 2 + py * bend;
+  const at = (X, Y, h) => `${n1(X + px * h)},${n1(Y + py * h)}`;
+  return [ex, ey, `<path class="w" d="M${at(x, y, w / 2)}Q${at(cx, cy, (w + w2) / 4)} ${at(ex, ey, w2 / 2)}L${at(ex, ey, -w2 / 2)}Q${at(cx, cy, -(w + w2) / 4)} ${at(x, y, -w / 2)}Z"/>`];
+};
+const limb = (x, y, a, len, w, level, kind, t) => {
+  const [ex, ey, path] = bough(x, y, a, len, w, w * kind.taper, vary(-1, 1) * kind.gnarl * len), kids = kind.kids(a, level);
+  return wrap(x, y, t, level, path + (kids.length ? kids.map(([b, k]) => limb(ex, ey, b, len * k, w * kind.taper, level + 1, kind, t + 0.16)).join("") : kind.tip(ex, ey, a, t + 0.3)));
+};
+const sapling = { taper: 0.6, gnarl: 0.1, kids: (a, level) => (level < 2 ? [[a - vary(0.4, 0.7), 0.7], [a + vary(0.4, 0.7), 0.65]] : []), tip: (x, y, a, t) => tuft(x, y, a, 4, 8, 0.6, 0.38, t) };
+const birch = { taper: 0.55, gnarl: 0.08, kids: (a, level) => (level < 2 ? [[a + Math.sign(Math.cos(a)) * vary(0.9, 1.4), 0.8], [a - Math.sign(Math.cos(a)) * 0.15, 0.55]] : []), tip: (x, y, a, t) => tuft(x, y, Math.PI / 2 + Math.cos(a) * 0.5, 6, 8, 0.42, 0.42, t) };
+const oak = { taper: 0.64, gnarl: 0.22, kids: (a, level) => (level > 3 ? [] : (level ? [-1, 1] : [-1, 0, 1]).map((s) => [Math.min(-0.25, Math.max(0.25 - Math.PI, a + s * vary(0.45, 0.85))), level ? vary(0.66, 0.8) : vary(0.75, 0.9)])), tip: (x, y, a, t) => tuft(x, y, a, 8, 10, 0.6, 0.45, t) };
+const sequoia = { taper: 0.6, gnarl: 0.15, kids: (a, level) => (level < 2 ? [[a - 0.35, 0.7], [a + 0.35, 0.7]] : []), tip: (x, y, a, t) => tuft(x, y, a, 10, 10, 0.55, 0.3, t) };
+const pads = (x, y, a, len, gap, make) => Array.from({ length: Math.floor(len / gap) }, (_, j) => make(x + Math.cos(a) * gap * (j + 1), y + Math.sin(a) * gap * (j + 1), j)).join("");
+const leader = (x, len, w, T, inner) => wrap(x, G, T, 0, bough(x, G, up, len, w, 1.4, 0)[2] + inner);
+const species = [
+  (T) => wrap(36, G, T, 0, `<path class="w" d="M28,${G - 4}a8,5.2 -10 1,1 16,-2a8,5.2 -10 1,1 -16,2Z"/><path class="mk" d="M31,${G - 7}q5,-2.5 9.5,0.5"/>${wrap(40, G - 9, T + 0.3, 1, `<path class="ln" d="M40,${G - 9}q-2,-6 2,-9"/>${tuft(42, G - 18, -1.3, 2, 6, 1.1, 0.5, T + 0.55)}`)}`),
+  (T) => wrap(96, G, T, 0, `<path class="ln" d="M96,${G}C93,${G - 10} 100,${G - 18} 97,${G - 30}"/>${tuft(97, G - 30, up, 2, 13, 2.1, 0.62, T + 0.3)}${tuft(97, G - 30, up, 1, 6, 0, 0.45, T + 0.45)}`),
+  (T) => wrap(172, G, T, 3, `<path class="ln" d="M172,${G}V${G - 46}M162,${G - 30}h10"/>`) + limb(162, G, up, 30, 3.6, 0, sapling, T),
+  (T) => leader(240, 118, 5.5, T, `<path class="mk" d="${Array.from({ length: 9 }, (_, i) => `M${n1(237.5 + vary(0, 2))},${n1(G - 8 - i * 11 - vary(0, 4))}h${n1(vary(1.5, 3))}`).join("")}"/>${[0.28, 0.35, 0.42, 0.49, 0.56, 0.63, 0.7, 0.77, 0.84, 0.91].map((q, i) => limb(240, G - 118 * q, up + (i % 2 ? 1 : -1) * vary(0.7, 0.95), 6 + 20 * Math.sin((Math.PI * (q - 0.2)) / 0.8), 1.8, 1, birch, T + 0.2 + q * 0.3)).join("")}${tuft(240, G - 118, up, 5, 7, 0.45, 0.4, T + 0.6)}`),
+  (T) => limb(345, G, up, 36, 13, 0, oak, T),
+  (T) => leader(468, 142, 8, T, [[0.3, 48], [0.45, 42], [0.6, 33], [0.74, 23], [0.86, 14]].flatMap(([q, len]) => [-1, 1].map((s) => {
+    const y = G - 142 * q, a = s > 0 ? -0.06 : 0.06 - Math.PI, t = T + 0.2 + q * 0.35;
+    return wrap(468, y, t, 1, bough(468, y, a, len, 3.2 - q * 2, 0.8, -s * 2)[2] + pads(468, y, a, len, 4.5, (px, py, j) => tuft(px, py, up, 5, 10, 0.34, 0.3, t + 0.25 + j * 0.03)));
+  })).join("") + tuft(468, G - 142, up, 5, 8, 0.4, 0.22, T + 0.7)),
+  (T) => `<g class="red">${leader(572, 160, 9, T, `<path class="mk" d="M569,${G - 2}V${G - 120}M575,${G - 2}V${G - 110}"/>${Array.from({ length: 20 }, (_, i) => {
+    const q = 0.3 + i * 0.035, s = i % 2 ? 1 : -1, y = G - 160 * q, a = s > 0 ? vary(0.2, 0.45) : Math.PI - vary(0.2, 0.45), len = 6 + 32 * (1 - q), t = T + 0.2 + q * 0.4;
+    return wrap(572, y, t, 1, bough(572, y, a, len, 2.4 - q * 1.4, 0.7, s * 1.5)[2] + pads(572, y, a, len, 4, (px, py, j) => tuft(px, py, Math.PI / 2 - s * 0.55, 5, 8, 0.32, 0.24, t + 0.3 + j * 0.03)));
+  }).join("")}${tuft(572, G - 160, up, 4, 7, 0.4, 0.2, T + 0.75)}`)}</g>`,
+  (T) => `<g class="red">${wrap(670, G, T, 0, `<path class="w" d="M652,${G}C661,${G - 6} 662,${G - 40} 664,${G - 158}L676,${G - 158}C678,${G - 40} 679,${G - 6} 688,${G}Z"/><path class="mk" d="M663,${G - 3}Q666,${G - 70} 667,${G - 148}M670,${G - 1}V${G - 152}M677,${G - 3}Q674,${G - 70} 673,${G - 148}"/>${[[0.45, -1, 24], [0.52, 1, 27], [0.6, -1, 26], [0.67, 1, 24], [0.74, -1, 21], [0.81, 1, 18], [0.88, -1, 14], [0.94, 1, 10]].map(([q, s, len]) => limb(670 + s * 4, G - 158 * q, up + s * vary(0.7, 1), len, 4, 1, sequoia, T + 0.2 + q * 0.35)).join("")}${tuft(670, G - 158, up, 11, 13, 0.42, 0.3, T + 0.8)}`)}</g>`,
+];
+const grove = document.querySelector(".grove");
+grove.innerHTML = `<path class="ground" d="M0,${G}H720"/>${species.map((sow, k) => `<g class="tree" style="--k: ${k}">${sow(0.3 + k * 0.14)}</g>`).join("")}<text text-anchor="middle"></text>`;
+const trees = [...grove.querySelectorAll(".tree")];
+const rows = [...document.querySelectorAll("ol li")];
+const fact = document.querySelector(".fact"), hint = fact.textContent;
+const pick = (k) => {
+  [rows, trees].forEach((set) => set.forEach((el, j) => el.classList.toggle("on", j === k)));
+  grove.classList.toggle("picked", k >= 0);
+  const text = k >= 0 ? rows[k].dataset.fact : hint;
+  if (!still.matches && fact.textContent !== text) fact.animate([{ opacity: 0, translate: "0 0.3rem" }, {}], { duration: 500, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+  fact.textContent = text;
+};
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const shake = (k) => {
+  if (still.matches) return;
+  trees[k].animate([0, -2.5, 2, -1.2, 0.5, 0].map((r) => ({ rotate: `${r}deg` })), { duration: 900, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  [...trees[k].querySelectorAll(".lf")].sort(() => Math.random() - 0.5).slice(0, 5).forEach((lf) => {
+    const box = lf.getBBox(), x = box.x + box.width / 2, y = box.y + box.height / 2, drift = (Math.random() - 0.5) * 50;
+    const fall = grove.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"));
+    fall.setAttribute("class", "fall");
+    fall.setAttribute("d", leaf(0, 0, -1.2, 8, 0.42));
+    fall.animate([
+      { translate: `${x}px ${y}px`, rotate: "0deg", opacity: 1 },
+      { translate: `${x + drift * 0.6}px ${(y + G) / 2}px`, rotate: "150deg", opacity: 1, offset: 0.55 },
+      { translate: `${x + drift}px ${G - 2}px`, rotate: "280deg", opacity: 0 },
+    ], { duration: 1600 + Math.random() * 900, delay: Math.random() * 250, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "backwards" }).finished.then(() => fall.remove());
+  });
+};
+trees.forEach((tree, k) => {
+  const box = tree.getBBox();
+  tree.insertAdjacentHTML("afterbegin", `<rect class="hit" x="${box.x - 6}" y="${box.y - 6}" width="${box.width + 12}" height="${G - box.y + 6}"/>`);
+  tree.addEventListener("pointerenter", () => pick(k));
+  tree.addEventListener("click", () => shake(k));
+});
+rows.forEach((row, k) => {
+  ["pointerenter", "focusin"].forEach((type) => row.addEventListener(type, () => pick(k)));
+  row.addEventListener("focusout", () => pick(-1));
+  row.addEventListener("click", () => shake(k));
+});
+new IntersectionObserver(([entry]) => grove.classList.toggle("live", entry.isIntersecting)).observe(grove);
+grove.closest(".card").addEventListener("pointerleave", () => pick(-1));
+const mark = (login, name) => {
+  const k = rows.findIndex((row) => row.firstElementChild.textContent === name), label = grove.querySelector("text");
+  const box = trees[k].querySelector(".hit").getBBox();
+  label.setAttribute("x", box.x + box.width / 2);
+  label.setAttribute("y", box.y - 4);
+  label.textContent = `@${login}`;
+};
 
 const wood = document.querySelector(".wood");
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
