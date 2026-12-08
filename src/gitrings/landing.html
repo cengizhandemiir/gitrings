@@ -77,14 +77,14 @@ nav a:hover { background: rgb(232 236 225 / 0.07); }
 .mark svg { width: 1.3rem; height: 1.3rem; }
 
 main { width: min(1240px, 100% - 3rem); margin-inline: auto; position: relative; z-index: 1; }
-.hero { min-height: 100dvh; display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-block: 8.5rem 5rem; }
+.hero { min-height: 100dvh; display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(5.5rem, 13vh, 8.5rem) clamp(1.5rem, 5vh, 5rem); }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; background: rgb(232 236 225 / 0.05); box-shadow: inset 0 0 0 1px var(--hair); font: 500 0.68rem var(--body); text-transform: uppercase; letter-spacing: 0.2em; color: rgb(232 236 225 / 0.72); }
 .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--resin); box-shadow: 0 0 12px var(--resin); }
-h1 { margin-top: 1.6rem; font: 600 clamp(3.1rem, 6.6vw, 6.6rem)/0.93 var(--display); letter-spacing: -0.035em; }
+h1 { margin-top: 1.3rem; font: 600 clamp(3.1rem, min(6.6vw, 9.5vh), 6.6rem)/0.93 var(--display); letter-spacing: -0.035em; }
 h1 em { font-style: normal; color: var(--resin); }
-.lede { margin-top: 1.6rem; max-width: 44ch; font-size: 1.15rem; color: rgb(232 236 225 / 0.7); }
+.lede { margin-top: 1.3rem; max-width: 44ch; font-size: 1.15rem; color: rgb(232 236 225 / 0.7); }
 
-form { margin-top: 2.4rem; max-width: 34rem; }
+form { margin-top: 1.9rem; max-width: 34rem; }
 .field { padding: 6px; border-radius: 999px; background: rgb(232 236 225 / 0.05); box-shadow: inset 0 0 0 1px var(--hair); transition: box-shadow 0.6s var(--glide); }
 .field:focus-within { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--resin) 55%, transparent), 0 0 0 6px color-mix(in oklab, var(--resin) 9%, transparent); }
 .core { display: flex; align-items: center; border-radius: 999px; background: var(--night); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); padding-left: 1.3rem; }
@@ -101,9 +101,17 @@ button:active { transform: scale(0.97); }
 .note { margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem; color: #FF8A68; font-weight: 500; }
 .note i { font-size: 1.2rem; }
 .note:has(span:empty) { display: none; }
-.try { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: rgb(232 236 225 / 0.5); }
-.try a { padding: 0.3rem 0.8rem; border-radius: 999px; font-family: var(--mono); font-size: 0.82rem; color: rgb(232 236 225 / 0.8); box-shadow: inset 0 0 0 1px var(--hair); transition: background 0.5s var(--glide), color 0.5s var(--glide); }
-.try a:hover { background: rgb(232 236 225 / 0.08); color: var(--bone); }
+.try { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; font-size: 0.9rem; color: rgb(232 236 225 / 0.55); }
+.faces { display: flex; padding-left: 0.45rem; }
+.faces a { margin-left: -0.45rem; border-radius: 50%; box-shadow: 0 0 0 2px #070A08; transition: transform 0.5s var(--spring), box-shadow 0.4s var(--out); }
+.faces a:is(:hover, :focus-visible) { position: relative; transform: translateY(-4px) scale(1.14); border-radius: 50%; }
+.faces a.on { position: relative; box-shadow: 0 0 0 2px #070A08, 0 0 0 4px var(--resin); }
+.faces a.wait { animation: breathe 0.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+@keyframes breathe { to { opacity: 0.45; } }
+.faces img { display: block; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--moss); }
+.who { font-family: var(--mono); font-size: 0.82rem; }
+.who[href] { color: var(--bone); text-decoration: underline dotted rgb(232 236 225 / 0.4); text-underline-offset: 4px; transition: color 0.3s var(--out); }
+.who[href]:hover { color: var(--resin); }
 .github { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.45rem 1.1rem 0.45rem 0.45rem; border-radius: 999px; background: color-mix(in oklab, var(--resin) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--resin) 38%, transparent); transition: background 0.5s var(--glide), transform 0.5s var(--spring); }
 .github:hover { background: color-mix(in oklab, var(--resin) 15%, transparent); }
 .github:active { transform: scale(0.97); }
@@ -126,12 +134,19 @@ button:active { transform: scale(0.97); }
 .wood path { fill: none; stroke: rgb(232 236 225 / 0.5); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--out) forwards; animation-delay: calc(0.5s + var(--k) * 0.13s); }
 .wood path.bark { fill: color-mix(in oklab, var(--moss) 42%, var(--night)); stroke: none; opacity: 0; animation: bloom 2s var(--out) 0.3s forwards; }
 .wood path.now { stroke: var(--resin); stroke-width: 3; filter: drop-shadow(0 0 10px rgb(255 178 62 / 0.45)); }
+.wood path:not(.bark) { transition: opacity 0.4s var(--out), stroke 0.4s var(--out), stroke-width 0.4s var(--out); }
+.lit path:not(.bark, .on) { opacity: 0.22; }
+.wood path.on { stroke: var(--bone); stroke-width: 3.4; }
+.wood path.now.on { stroke: var(--resin); }
 .wood circle { fill: var(--resin); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes bloom { to { opacity: 1; } }
 .tag { position: absolute; top: 1.5rem; left: 1.6rem; font: 500 0.7rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(232 236 225 / 0.45); }
 .legend { margin-top: 8px; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1.1rem 0.8rem 0.9rem; border-radius: 1.25rem 1.25rem calc(2.75rem - 8px) calc(2.75rem - 8px); background: rgb(12 20 16 / 0.8); box-shadow: inset 0 0 0 1px var(--hair); font-size: 0.9rem; line-height: 1.35; }
 .legend i { font-size: 1.6rem; color: var(--resin); }
+.legend button { display: inline; margin: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline dotted rgb(232 236 225 / 0.35); text-underline-offset: 4px; transition: color 0.3s var(--out); }
+.legend button:is(:hover, :focus-visible) { color: var(--resin); text-decoration-color: currentColor; }
+.legend output { margin-left: auto; font: 500 0.8rem var(--mono); color: var(--resin); white-space: nowrap; }
 
 .ways { padding-block: 7rem 6rem; }
 h2 { margin-top: 1.2rem; max-width: 16ch; font: 600 clamp(2.4rem, 4.8vw, 4.4rem)/0.98 var(--display); letter-spacing: -0.03em; }
@@ -241,16 +256,16 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
         </div>
         <p class="note" role="alert"><i class="ph-light ph-warning-circle"></i><span>__NOTE__</span></p>
       </form>
+      <div class="try rise" style="--d: 0.5s"><span class="faces"><a href="/torvalds" data-login="torvalds" data-about="Linux &amp; Git" aria-label="@torvalds"><img src="https://github.com/torvalds.png?size=80" alt="" width="40" height="40"></a><a href="/karpathy" data-login="karpathy" data-about="nanoGPT &amp; micrograd" aria-label="@karpathy"><img src="https://github.com/karpathy.png?size=80" alt="" width="40" height="40"></a><a href="/yyx990803" data-login="yyx990803" data-about="Vue &amp; Vite" aria-label="@yyx990803"><img src="https://github.com/yyx990803.png?size=80" alt="" width="40" height="40"></a><a href="/gaearon" data-login="gaearon" data-about="Redux &amp; React" aria-label="@gaearon"><img src="https://github.com/gaearon.png?size=80" alt="" width="40" height="40"></a><a href="/sindresorhus" data-login="sindresorhus" data-about="1,000+ npm packages" aria-label="@sindresorhus"><img src="https://github.com/sindresorhus.png?size=80" alt="" width="40" height="40"></a><a href="/gvanrossum" data-login="gvanrossum" data-about="Python" aria-label="@gvanrossum"><img src="https://github.com/gvanrossum.png?size=80" alt="" width="40" height="40"></a><a href="/antirez" data-login="antirez" data-about="Redis" aria-label="@antirez"><img src="https://github.com/antirez.png?size=80" alt="" width="40" height="40"></a><a href="/tj" data-login="tj" data-about="Express &amp; Koa" aria-label="@tj"><img src="https://github.com/tj.png?size=80" alt="" width="40" height="40"></a><a href="/defunkt" data-login="defunkt" data-about="GitHub co-founder" aria-label="@defunkt"><img src="https://github.com/defunkt.png?size=80" alt="" width="40" height="40"></a></span><a class="who">Or try a famous ring</a></div>
       <a class="github rise" style="--d: 0.55s" href="/auth"><i class="ph-light ph-github-logo"></i><span><b>Sign in with GitHub</b><small>Your own story, private repositories included</small></span><i class="ph-light ph-arrow-right"></i></a>
       <p class="fine rise" style="--d: 0.6s">GitHub asks for repository access; gitrings reads once, then revokes the token. Organisation repositories count once the organisation approves gitrings.</p>
-      <p class="try rise" style="--d: 0.65s">Try <a href="/torvalds">@torvalds</a><a href="/gaearon">@gaearon</a><a href="/sindresorhus">@sindresorhus</a></p>
     </div>
     <div class="plate rise" style="--d: 0.35s">
       <div class="wood">
         <span class="tag">One ring per year</span>
         <svg aria-hidden="true"></svg>
       </div>
-      <p class="legend"><i class="ph-light ph-tree"></i><span>The outer ring is this year.<br>Wider ring, busier year.</span></p>
+      <p class="legend"><i class="ph-light ph-tree"></i><span><button type="button" data-ring="now">The outer ring is this year.</button><br><button type="button" data-ring="wide">Wider ring, busier year.</button></span><output></output></p>
     </div>
   </section>
 
@@ -310,23 +325,57 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
 </footer>
 <script>
 const svg = document.querySelector(".wood svg");
+const wood = document.querySelector(".wood");
+const tag = wood.querySelector(".tag");
+const readout = document.querySelector(".legend output");
 const N = 180;
 let seed = 11;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const shape = (radii) => radii.map((r, i) => `${i ? "L" : "M"}${(r * Math.cos((i / N) * 2 * Math.PI)).toFixed(1)},${(r * Math.sin((i / N) * 2 * Math.PI)).toFixed(1)}`).join("") + "Z";
 let edge = Array(N).fill(14);
-const layers = [];
+const sample = [];
 for (let k = 0; k < 9; k++) {
   const width = 8 + rand() * 18, a = rand() * 7, b = rand() * 7;
   edge = edge.map((r, i) => r + width * (1 + 0.3 * Math.sin((4 * Math.PI * i) / N + a) + 0.12 * Math.sin((10 * Math.PI * i) / N + b)));
-  layers.push(edge);
+  sample.push({ year: new Date().getFullYear() - 8 + k, edge });
 }
-const reach = Math.max(...edge);
-svg.setAttribute("viewBox", `${-reach} ${-reach} ${2 * reach} ${2 * reach}`);
-svg.innerHTML = `<path class="bark"/>${layers.map((_, k) => `<path pathLength="1" style="--k: ${k}"${k === 8 ? ' class="now"' : ""}/>`).join("")}<circle r="5"/>`;
-const paths = [...svg.querySelectorAll("path")];
-const draw = (bend) => paths.forEach((path, j) => path.setAttribute("d", shape(layers.at(j - 1).map((r, i) => r + bend(r, (i / N) * 360)))));
-draw(() => 0);
+let rings, pith, reach, paths, turn = 0, at = { r: 0, a: 0 };
+const draw = (bend) => paths.forEach((path, j) => path.setAttribute("d", shape(rings.at(j - 1).edge.map((r, i) => r + bend(r, (i / N) * 360)))));
+const grow = (next, core) => {
+  rings = next;
+  pith = core;
+  reach = Math.max(...rings.at(-1).edge);
+  svg.setAttribute("viewBox", `${-reach} ${-reach} ${2 * reach} ${2 * reach}`);
+  svg.innerHTML = `<path class="bark"/>${rings.map((_, k) => `<path pathLength="1" style="--k: ${(k * 9) / rings.length}"${k === rings.length - 1 ? ' class="now"' : ""}/>`).join("")}<circle r="5"/>`;
+  paths = [...svg.querySelectorAll("path")];
+  draw(() => 0);
+};
+grow(sample, 14);
+
+const light = (k) => {
+  paths.forEach((path, j) => path.classList.toggle("on", j - 1 === k));
+  wood.classList.toggle("lit", k >= 0);
+  readout.textContent = k < 0 ? "" : rings[k].total == null ? rings[k].year : `${rings[k].year} · ${rings[k].total.toLocaleString("en-US")}`;
+};
+const locate = (e) => {
+  const box = wood.getBoundingClientRect();
+  const x = e.clientX - box.left - box.width / 2, y = e.clientY - box.top - box.height / 2;
+  return { r: (Math.hypot(x, y) * 2 * reach) / (0.82 * box.width), a: (Math.atan2(y, x) * 180) / Math.PI, x: x / box.width, y: y / box.height };
+};
+wood.addEventListener("pointermove", (e) => {
+  at = locate(e);
+  const i = Math.round(((((at.a - turn) % 360) + 360) % 360) / (360 / N)) % N;
+  light(rings.findIndex((ring) => ring.edge[i] >= at.r));
+});
+wood.addEventListener("pointerleave", () => light(-1));
+document.querySelectorAll("[data-ring]").forEach((button) => {
+  const show = () => light(button.dataset.ring === "now" ? rings.length - 1 : rings.reduce((top, ring, k) => {
+    const width = ring.edge.reduce((sum, r, i) => sum + r - (k ? rings[k - 1].edge[i] : pith), 0);
+    return width > top.width ? { k, width } : top;
+  }, { k: 0, width: -1 }).k);
+  ["pointerenter", "focus", "click"].forEach((type) => button.addEventListener(type, show));
+  ["pointerleave", "blur"].forEach((type) => button.addEventListener(type, () => light(-1)));
+});
 
 const G = 196, up = -Math.PI / 2;
 const n1 = (v) => v.toFixed(1);
@@ -417,20 +466,54 @@ const mark = (login, name) => {
   label.textContent = `@${login}`;
 };
 
-const wood = document.querySelector(".wood");
+const who = document.querySelector(".who");
+const faces = document.querySelectorAll(".faces a");
+const stories = new Map();
+let want = "";
+faces.forEach((face) => {
+  const login = face.dataset.login;
+  const show = () => {
+    want = login;
+    who.removeAttribute("href");
+    who.textContent = `@${login} · ${face.dataset.about}`;
+    tag.textContent = `Reading @${login}…`;
+    if (!stories.has(login)) stories.set(login, fetch(`/${login}`).then((response) => response.text()).then((html) => JSON.parse(new DOMParser().parseFromString(html, "text/html").getElementById("gitrings-data").textContent)));
+    face.classList.add("wait");
+    stories.get(login).then((data) => {
+      face.classList.remove("wait");
+      if (want !== login) return;
+      who.textContent = `${data.name || "@" + login} · ${data.tree} · open story ↗`;
+      who.href = `/${login}`;
+      tag.textContent = `@${login} · since ${data.rings[0].year}`;
+      if (face.classList.contains("on")) return;
+      faces.forEach((other) => other.classList.toggle("on", other === face));
+      grow(data.rings.map((ring) => ({ ...ring, edge: ring.edge.map((r) => r * 220) })), 11);
+      mark(login, data.tree);
+    }, () => {
+      face.classList.remove("wait");
+      tag.textContent = "GitHub is busy. Try again in a minute.";
+      stories.delete(login);
+    });
+  };
+  let rest;
+  face.addEventListener("pointerenter", () => (rest = setTimeout(show, 300)));
+  face.addEventListener("pointerleave", () => clearTimeout(rest));
+  face.addEventListener("focus", show);
+  face.addEventListener("click", (event) => {
+    if (face.classList.contains("on")) return;
+    event.preventDefault();
+    clearTimeout(rest);
+    show();
+  });
+});
+
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   svg.style.animation = "none";
   wood.insertAdjacentHTML("beforeend", '<span class="tag hint">Drag it · tap it</span>');
   const gap = (a, b) => ((a - b + 540) % 360) - 180;
-  let turn = 0, speed = 0.00225, hover = 0, aim = 0, bent = false, drag = null, last = performance.now();
-  let at = { r: 0, a: 0 }, ripples = [];
-  const locate = (e) => {
-    const box = wood.getBoundingClientRect();
-    const x = e.clientX - box.left - box.width / 2, y = e.clientY - box.top - box.height / 2;
-    return { r: (Math.hypot(x, y) * 2 * reach) / (0.82 * box.width), a: (Math.atan2(y, x) * 180) / Math.PI, x: x / box.width, y: y / box.height };
-  };
+  let speed = 0.00225, hover = 0, aim = 0, bent = false, drag = null, last = performance.now();
+  let ripples = [];
   wood.addEventListener("pointermove", (e) => {
-    at = locate(e);
     aim = 1;
     wood.style.setProperty("--mx", `${(at.x + 0.5) * 100}%`);
     wood.style.setProperty("--my", `${(at.y + 0.5) * 100}%`);
@@ -472,10 +555,9 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     ripples = ripples.filter((ripple) => now - ripple.t < 1400);
     svg.style.transform = `rotate(${turn}deg)`;
     if (hover > 0.002 || ripples.length) {
-      const sigma = reach * 0.14;
       draw((r, deg) => {
-        const u = (r - at.r) / sigma, side = gap(deg, at.a - turn);
-        let bend = hover * reach * 0.13 * u * Math.exp(-(u * u) / 2 - (side * side) / 900);
+        const u = Math.log(r / Math.max(1, at.r)) / 0.28, side = gap(deg, at.a - turn);
+        let bend = hover * r * 0.2 * u * Math.exp(-(u * u) / 2 - (side * side) / 900);
         for (const ripple of ripples) {
           const age = (now - ripple.t) / 1400, front = r - age * 1.6 * reach, near = gap(deg, ripple.a);
           bend += 9 * (1 - age) * Math.exp(-(front * front) / 300) * (0.35 + 0.65 * Math.exp(-(near * near) / 2500));
