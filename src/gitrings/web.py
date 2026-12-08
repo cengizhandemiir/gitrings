@@ -4,6 +4,7 @@ import os
 import re
 import secrets
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from datetime import date
 from html import escape
@@ -14,7 +15,7 @@ from urllib.error import URLError
 from urllib.parse import parse_qs, urlencode
 from urllib.request import Request, urlopen
 
-from gitrings import story
+from gitrings import story, svg
 from gitrings.github import REST, _get, fetch
 
 LOGIN = re.compile(r"[A-Za-z0-9-]{1,39}")
@@ -66,13 +67,34 @@ def app(environ: dict[str, Any], start_response: Callable[..., object]) -> list[
     elif login and not LOGIN.fullmatch(login):
         status, note = "404 Not Found", missing
     elif login:
+        today, year, rival = date.today(), query.get("year", [""])[0], query.get("vs", [""])[0]
+        end = (
+            min(today, date(int(year), 12, 31))
+            if re.fullmatch(r"20\d\d", year)
+            else date(today.year - 1, 12, 31)
+            if today.month == 1
+            else today
+        )
+        names = [login, rival] if LOGIN.fullmatch(rival) else [login]
+        token, who = os.environ["GITHUB_TOKEN"], " or ".join(names)
         try:
-            page = story.render(*fetch(login, os.environ["GITHUB_TOKEN"], date.today()))
+            with ThreadPoolExecutor() as pool:
+                found = list(pool.map(lambda name: fetch(name, token, end), names))
         except (RuntimeError, URLError) as error:
             if "NOT_FOUND" in str(error):
-                status, note = "404 Not Found", missing
+                status, note = "404 Not Found", f"There is no GitHub user called {who}."
             else:
                 status, note = "503 Service Unavailable", "GitHub is busy. Try again in a minute."
+        else:
+            if not all(rings for _, rings in found):
+                status, note = "404 Not Found", f"No rings in {end.year} for {who}."
+            elif rival in names:
+                trees = [(name, rings) for name, (_, rings) in zip(names, found, strict=True)]
+                page = files("gitrings").joinpath("vs.html").read_text()
+                page = page.replace("__SVG__", svg.forest(trees, "dark"))
+                page = page.replace("__A__", login).replace("__B__", rival)
+            else:
+                page = story.render(*found[0])
     headers = [("Content-Type", "text/html; charset=utf-8")]
     if login == "auth":
         headers.append(("Cache-Control", "private, no-store"))

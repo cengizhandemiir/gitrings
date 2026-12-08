@@ -206,6 +206,9 @@ ol li a:hover { background: rgb(255 178 62 / 0.14); }
 
 footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; box-shadow: 0 -1px 0 rgb(232 236 225 / 0.06); font-size: 0.9rem; color: rgb(232 236 225 / 0.5); position: relative; z-index: 1; }
 .links { display: flex; gap: 1.4rem; }
+.duel { margin-top: 1.5rem; }
+.duel form { margin-top: 0.3rem; max-width: 42rem; }
+.versus { padding: 0 0.9rem; font: 500 0.85rem var(--mono); color: var(--resin); }
 .links a:hover { color: var(--bone); }
 
 .rise { animation: rise 1.2s var(--glide) both; animation-delay: var(--d, 0s); }
@@ -223,6 +226,9 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
   .grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .a, .b, .c { grid-column: auto; grid-row: auto; }
   .grove text { font-size: 24px; }
+  .duel .field, .duel .core { border-radius: 1.8rem; }
+  .duel .core { flex-wrap: wrap; }
+  .duel button { flex-basis: 100%; justify-content: space-between; }
   ol li.on b { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -310,6 +316,22 @@ footer { width: min(1240px, 100% - 3rem); margin: 0 auto; padding: 2.5rem 0 3rem
           <pre><b>uses:</b> cengizhandemiir/gitrings@main</pre>
           <a class="more" href="https://github.com/cengizhandemiir/gitrings#daily-card-in-your-profile-readme">Set it up <i class="ph-light ph-arrow-up-right"></i></a>
         </div>
+      </div>
+    </div>
+    <div class="bezel duel reveal" id="vs">
+      <div class="card">
+        <small><i class="ph-light ph-arrows-left-right"></i>Side by side</small>
+        <h3>Two trees, one scale.</h3>
+        <form autocomplete="off">
+          <div class="field">
+            <div class="core">
+              <input name="login" placeholder="your-login" aria-label="Your GitHub login" autocapitalize="none" spellcheck="false" required>
+              <span class="versus">vs</span>
+              <input name="vs" placeholder="a-friend" aria-label="Another GitHub login" autocapitalize="none" spellcheck="false" required>
+              <button type="submit">Compare<span class="knob"><i class="ph-light ph-arrow-up-right"></i></span></button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -583,17 +605,29 @@ document.querySelectorAll(".bezel").forEach((bezel) => {
   bezel.addEventListener("pointerleave", () => ["--mx", "--my"].forEach((name) => bezel.style.removeProperty(name)));
 });
 
+const clean = (value) => value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/^@/, "").split(/[/?#]/)[0];
 const form = document.querySelector("form");
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const login = form.login.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/^@/, "").split(/[/?#]/)[0];
+  const login = clean(form.login.value);
   if (!login) return form.login.focus();
   form.classList.add("busy");
   form.querySelector("button").firstChild.textContent = "Counting rings";
   form.querySelector(".knob i").className = "ph-light ph-circle-notch";
   location.href = "/" + encodeURIComponent(login);
 });
+const duel = document.querySelector(".duel form");
+duel.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const [login, rival] = [duel.login, duel.vs].map((input) => clean(input.value));
+  if (!login || !rival) return;
+  duel.classList.add("busy");
+  duel.querySelector(".knob i").className = "ph-light ph-circle-notch";
+  location.href = `/${encodeURIComponent(login)}?vs=${encodeURIComponent(rival)}`;
+});
 addEventListener("pageshow", () => {
+  duel.classList.remove("busy");
+  duel.querySelector(".knob i").className = "ph-light ph-arrow-up-right";
   form.classList.remove("busy");
   form.querySelector("button").firstChild.textContent = "Grow my rings";
   form.querySelector(".knob i").className = "ph-light ph-arrow-up-right";
